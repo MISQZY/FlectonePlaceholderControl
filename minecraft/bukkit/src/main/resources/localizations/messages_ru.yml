@@ -1,0 +1,305 @@
+# Локализация в формате MiniMessage.
+# <primary>/<secondary> берутся из config.yml (colors.primary/colors.secondary).
+# <fcolor:N> берётся из палитры FlectonePulse, если включено в integrations.yml.
+
+command:
+  players-only: '<red>Эта команда доступна только игрокам.</red>'
+  no-permission: '<red>У вас нет прав на использование этой команды.</red>'
+  error: '<red>Не удалось выполнить команду. Проверьте консоль сервера.</red>'
+  invalid-argument: "<hover:show_text:'<secondary>Нажмите, чтобы исправить</secondary>'><click:suggest_command:'<command>'><red>Некорректный аргумент:</red> <white><reason></white></click></hover>"
+  invalid-syntax: |-
+    <secondary>┌</secondary>
+    <secondary>│ Использование →</secondary>
+    <secondary>│</secondary> <hover:show_text:'<secondary>Использовать <br><primary><usage></primary></secondary>'><click:suggest_command:'<command>'><primary><usage></primary></click></hover>
+    <secondary>└</secondary>
+
+help:
+  header: '<secondary>▋ <primary>FlectonePlaceholderControl <secondary>v<version></secondary> (<secondary>%<identifier>_*%</secondary>): <secondary><count></secondary></primary></secondary><br>'
+  entry: "<hover:show_text:'<secondary>Нажмите, чтобы вставить <primary>/<root> <suggest></primary></secondary>'><click:suggest_command:'/<root> <suggest>'><secondary>• <primary>/<root> <cmd></primary> — <desc></secondary></click></hover>"
+  desc:
+    reload: 'Перезагрузить конфиги, модули, интеграции, переменные и расширения'
+    modules: 'Список всех модулей плейсхолдеров и их статусов'
+    module: 'Просмотр, переключение или настройка модуля и его ключей'
+    integrations: 'Состояние FlectonePulse и сторонних интеграций'
+    integration: 'Включить или отключить интеграцию в integrations.yml'
+    extensions: 'Список, детали или перезагрузка JAR-расширений'
+    stats: 'Статистика модулей, самые медленные ключи или сброс'
+    search: 'Поиск плейсхолдеров по всем модулям по ключевому слову'
+    parse: 'Проверить значение стандартного плейсхолдера'
+    parserel: 'Проверить реляционный плейсхолдер между двумя игроками'
+    parsetext: 'Разобрать строку с %...% и тегами <<identifier>:...>'
+    watch: 'Живой предпросмотр плейсхолдера или текста в ActionBar'
+    trace: 'Трассировка модуля, кэша, прав и задержки плейсхолдера'
+    cache: 'Состояние или очистка всех кэшей плейсхолдеров'
+    doctor: 'Полная диагностика плагина и всех интеграций'
+    validate: 'Проверить конфиги и плейсхолдеры на ошибки и дубликаты'
+    static: 'Управление статическими плейсхолдерами из игры'
+    proxy: 'Управление прокси-алиасами из игры'
+    var: 'Управление постоянными глобальными и игрок-переменными'
+
+admin:
+  reloaded: |-
+    <hover:show_text:'<secondary>Нажмите, чтобы перезагрузить снова</secondary>'><click:run_command:'/<root> reload'><primary><secondary>FlectonePlaceholderControl</secondary> перезагружен за <secondary><time></secondary>.</primary></click></hover>
+  reloaded-issues: "<yellow>⚠ Проверка конфига нашла: <red>ошибок: <errors></red>, <yellow>предупреждений: <warnings></yellow>. <hover:show_text:'<secondary>Нажмите, чтобы запустить <primary>/<root> validate</primary></secondary>'><click:run_command:'/<root> validate'><primary><u>[Проверить]</u></primary></click></hover></yellow>"
+  update-available: |-
+    <primary>Доступна новая версия <secondary>FlectonePlaceholderControl</secondary>: <secondary><latest></secondary> (у вас <secondary><current></secondary>). <hover:show_text:'<secondary>Нажмите, чтобы открыть страницу тегов</secondary>'><click:open_url:'<url>'><secondary><u>Скачать</u></secondary></click></hover></primary>
+
+list:
+  null-page: '<red>Страница не найдена.</red>'
+  footer: "<br><secondary>▋ <hover:show_text:'<secondary>Предыдущая страница (<primary><prev_page></primary>)</secondary>'><click:run_command:'<command> <prev_page>'>←</click></hover> <primary>Страница: <secondary><current_page>/<last_page></secondary></primary> <hover:show_text:'<secondary>Следующая страница (<primary><next_page></primary>)</secondary>'><click:run_command:'<command> <next_page>'>→</click></hover></secondary>"
+  footer-single: '<br><secondary>▋ <primary>Страница: <secondary><current_page>/<last_page></secondary></primary></secondary>'
+  state:
+    enabled: '<color:#98fb98>✔</color>'
+    disabled: '<color:#ff7171>☒</color>'
+  action:
+    enable: 'включить'
+    disable: 'отключить'
+
+modules:
+  header: '<secondary>▋ <primary>Модули плейсхолдеров (<secondary>%<identifier>_*%</secondary>): <secondary><count></secondary></primary></secondary><br>'
+  empty: '<color:#98fb98>☺ Модули плейсхолдеров не зарегистрированы.</color>'
+  entry: "<hover:show_text:'<secondary>Нажмите, чтобы <primary><toggle_label></primary> модуль <primary><id></primary></secondary>'><click:run_command:'/<root> module <toggle_action> <id>'><state_icon></click></hover> <hover:show_text:'<secondary><description><br>Нажмите для просмотра модуля <primary><id></primary></secondary>'><click:run_command:'/<root> module info <id>'><primary><id></primary> [<status>] <gray>(<count>)</gray></click></hover> <secondary>— <description></secondary>"
+  entry-readonly: "<state_icon> <hover:show_text:'<secondary><description><br>Нажмите для просмотра модуля <primary><id></primary></secondary>'><click:run_command:'/<root> module info <id>'><primary><id></primary> [<status>] <gray>(<count>)</gray></click></hover> <secondary>— <description></secondary>"
+
+module:
+  toggle:
+    unknown: '<red>Неизвестный модуль плейсхолдеров "<secondary><id></secondary>".</red>'
+    enabled: '<primary>Модуль <secondary><id></secondary> включён в placeholders.yml (статус: <status>).</primary>'
+    disabled: '<primary>Модуль <secondary><id></secondary> отключён в placeholders.yml (статус: <status>).</primary>'
+    failed: '<red>Не удалось обновить placeholders.yml для модуля "<secondary><id></secondary>".</red>'
+  key:
+    disabled: '<primary>Ключ <secondary><key></secondary> отключён в модуле <secondary><id></secondary>.</primary>'
+    enabled: '<primary>Ключ <secondary><key></secondary> снова включён в модуле <secondary><id></secondary>.</primary>'
+  property:
+    updated: '<primary>Параметр <secondary><id>.<property></secondary> = <white><value></white> обновлён.</primary>'
+    invalid: '<red>Некорректный параметр или значение: <secondary><id>.<property></secondary> = <white><value></white>.</red>'
+  info:
+    header: "<secondary>▋ <hover:show_text:'<secondary>Нажмите, чтобы <primary><toggle_label></primary> модуль <primary><id></primary></secondary>'><click:run_command:'/<root> module <toggle_action> <id>'><state_icon></click></hover> <primary>Модуль <secondary><id></secondary> [<status>] (<secondary><count></secondary>)</primary></secondary><br>"
+    header-readonly: '<secondary>▋ <state_icon> <primary>Модуль <secondary><id></secondary> [<status>] (<secondary><count></secondary>)</primary></secondary><br>'
+    settings: "<secondary><hover:show_text:'<secondary>Нажмите, чтобы изменить <primary>ttl</primary></secondary>'><click:suggest_command:'/<root> module set <id> ttl '>TTL: <primary><ttl>мс</primary></click></hover> | <hover:show_text:'<secondary>Нажмите, чтобы изменить <primary>parse-papi</primary></secondary>'><click:suggest_command:'/<root> module set <id> parse-papi '>parse-papi: <parse_papi></click></hover> | <hover:show_text:'<secondary>Нажмите, чтобы изменить <primary>permission</primary></secondary>'><click:suggest_command:'/<root> module set <id> permission '>право: <primary><permission></primary></click></hover> | вызовов: <primary><calls></primary></secondary>"
+    perms: '<secondary>Право зрителя: <primary><viewer_permission></primary> | без прав: <white><no_perm_value></white></secondary>'
+    disabled: '<secondary>Отключённые ключи: <yellow><keys></yellow></secondary>'
+    placeholder: "<secondary>  • <hover:show_text:'<secondary>Нажмите, чтобы скопировать <primary><placeholder></primary></secondary>'><click:copy_to_clipboard:'<placeholder>'><primary><placeholder></primary></click></hover> <hover:show_text:'<secondary>Нажмите, чтобы выполнить <primary>/<root> parse <key></primary></secondary>'><click:run_command:'/<root> parse <key>'><green>[▶]</green></click></hover></secondary>"
+    placeholder-template: "<secondary>  • <hover:show_text:'<secondary>Нажмите, чтобы скопировать <primary><placeholder></primary></secondary>'><click:copy_to_clipboard:'<placeholder>'><primary><placeholder></primary></click></hover> <hover:show_text:'<secondary>Нажмите, чтобы проверить <primary>/<root> parse <key></primary></secondary>'><click:suggest_command:'/<root> parse <key>'><yellow>[▶]</yellow></click></hover></secondary>"
+    relational: "<secondary>  • <hover:show_text:'<secondary>Нажмите, чтобы скопировать <gold><placeholder></gold></secondary>'><click:copy_to_clipboard:'<placeholder>'><gold><placeholder></gold></click></hover> <hover:show_text:'<secondary>Нажмите, чтобы проверить <primary>/<root> parserel <key></primary></secondary>'><click:suggest_command:'/<root> parserel <key> '><yellow>[▶]</yellow></click></hover></secondary>"
+  description:
+    static: 'Статические плейсхолдеры (с поддержкой локализаций)'
+    proxy: 'Управляемые алиасы для PAPI (TTL, SWR, breaker, пайплайны)'
+    pipeline: 'Декларативные цепочки преобразования значений'
+    lookup: 'Таблицы соответствий (lookup / switch)'
+    variables: 'Постоянные глобальные и пер-игроковые переменные'
+    conditional: 'Условные плейсхолдеры (деревья all/any/not, расписания, relational)'
+    format: 'Динамическое форматирование чисел и текста'
+    progress: 'Настраиваемые и inline прогресс-бары'
+    math: 'Безопасный калькулятор математических выражений'
+    time: 'Часы, часовые пояса и именованные обратные отсчёты'
+    colored_stats: 'Цветные индикаторы пинга, TPS, здоровья и голода по порогам'
+    player: 'Локализованные плейсхолдеры игрока'
+    player_stats: 'Здоровье, голод, опыт, координаты, биом, компас и предмет в руке'
+    server: 'Телеметрия сервера (онлайн, слоты, TPS, MSPT, RAM, аптайм, миры)'
+    animation: 'Покадровые анимации и случайные значения'
+    flectonepulse: 'Плейсхолдеры состояния, цветов и отношений FlectonePulse'
+    fp_moderation: 'Плейсхолдеры мутов, банов и предупреждений FlectonePulse'
+    fp_social: 'Почта, игноры, никнейм, чат, AFK и стрим FlectonePulse'
+    fp_playtime: 'Игровое время, сессии, первый/последний вход и топ времени FlectonePulse'
+    fp_status: 'Видимый онлайн (без vanish), техработы и статус модулей FlectonePulse'
+    luckperms: 'Плейсхолдеры групп, префиксов, суффиксов, веса и meta LuckPerms'
+    vault: 'Плейсхолдеры экономики, чата и групп Vault'
+    miniplaceholders: 'Мост плейсхолдеров MiniPlaceholders'
+
+integrations:
+  header: '<secondary>▋ <primary>Интеграции (<secondary>integrations.yml</secondary>): <secondary><count></secondary></primary></secondary><br>'
+  flectonepulse: "<secondary>• <primary>flectonepulse</primary>: <hover:show_text:'<secondary>Нажмите, чтобы <primary><enabled_label></primary> <primary>flectonepulse</primary></secondary>'><click:run_command:'/<root> integration <enabled_action> flectonepulse'>enabled=<enabled></click></hover>, <hover:show_text:'<secondary>Нажмите, чтобы <primary><colors_label></primary> <primary>flectonepulse.colors</primary></secondary>'><click:run_command:'/<root> integration <colors_action> flectonepulse.colors'>colors=<colors></click></hover>, <hover:show_text:'<secondary>Нажмите, чтобы <primary><dispatch_label></primary> <primary>flectonepulse.dispatch</primary></secondary>'><click:run_command:'/<root> integration <dispatch_action> flectonepulse.dispatch'>dispatch=<dispatch></click></hover>, <hover:show_text:'<secondary>Нажмите, чтобы <primary><sync_label></primary> <primary>flectonepulse.sync</primary></secondary>'><click:run_command:'/<root> integration <sync_action> flectonepulse.sync'>sync=<sync></click></hover>, <hover:show_text:'<secondary>Нажмите, чтобы <primary><tags_label></primary> <primary>flectonepulse.tags</primary></secondary>'><click:run_command:'/<root> integration <tags_action> flectonepulse.tags'>tags=<tags></click></hover></secondary>"
+  flectonepulse-readonly: '<secondary>• <primary>flectonepulse</primary>: enabled=<enabled>, colors=<colors>, dispatch=<dispatch>, sync=<sync>, tags=<tags></secondary>'
+  entry: "<hover:show_text:'<secondary>Нажмите, чтобы <primary><toggle_label></primary> <primary><id></primary></secondary>'><click:run_command:'/<root> integration <toggle_action> <id>'><state_icon></click></hover> <primary><id></primary>: <status>"
+  entry-readonly: '<state_icon> <primary><id></primary>: <status>'
+
+integration:
+  toggle:
+    unknown: '<red>Неизвестная интеграция "<secondary><id></secondary>".</red>'
+    enabled: '<primary>Интеграция <secondary><id></secondary> включена в integrations.yml (статус: <status>).</primary>'
+    disabled: '<primary>Интеграция <secondary><id></secondary> отключена в integrations.yml (статус: <status>).</primary>'
+    failed: '<red>Не удалось обновить integrations.yml для "<secondary><id></secondary>".</red>'
+
+extensions:
+  header: '<secondary>▋ <primary>Расширения (<secondary><directory>/</secondary>): <secondary><count></secondary></primary></secondary><br>'
+  empty: '<color:#98fb98>☺ В папке <directory>/ не найдено ни одного JAR-расширения.</color>'
+  entry: "<primary><name></primary> <gray>v<version> от <author></gray> [<status>] <hover:show_text:'<secondary>Модули: <primary><modules></primary><br>JAR: <primary><file></primary><br>Нажмите для подробностей</secondary>'><click:run_command:'/<root> extensions info <id>'><primary>[INFO]</primary></click></hover>"
+  reloaded: '<primary>Перезагружено расширений: <secondary><count></secondary> (<secondary><time></secondary>).</primary>'
+  unknown: '<red>Расширение "<secondary><id></secondary>" не найдено.</red>'
+  info:
+    header: '<secondary>▋ <primary>Расширение <secondary><name></secondary> <gray>v<version></gray></primary></secondary><br>'
+    meta: '<secondary>ID: <primary><id></primary> | Автор: <primary><author></primary> | JAR: <primary><file></primary> | Статус: <status></secondary>'
+    modules: '<secondary>Модули: <primary><modules></primary></secondary>'
+    detail: '<secondary>Детали: <red><detail></red></secondary>'
+
+stats:
+  header: '<secondary>▋ <primary>Статистика профилировщика модулей: <secondary><count></secondary></primary></secondary><br>'
+  empty: '<color:#98fb98>☺ Вызовов плейсхолдеров пока не зафиксировано.</color>'
+  entry: "<secondary>• <hover:show_text:'<secondary>Нажмите для просмотра модуля <primary><id></primary></secondary>'><click:run_command:'/<root> module info <id>'><primary><id></primary></click></hover>: вызовов=<white><calls></white>, кэш=<green><hit_rate></green>, ср=<yellow><avg_us>мкс</yellow>, макс=<gold><max_us>мкс</gold>, ош=<red><errors></red></secondary>"
+  reset: '<primary>Статистика профилировщика по модулям и ключам сброшена.</primary>'
+  slow:
+    header: '<secondary>▋ <primary>Самые медленные ключи плейсхолдеров: <secondary><count></secondary></primary></secondary><br>'
+    entry: "<secondary>• <hover:show_text:'<secondary>Нажмите для трассировки <primary>/<root> trace <trace_key> nocache</primary></secondary>'><click:suggest_command:'/<root> trace <trace_key> nocache'><primary><placeholder></primary></click></hover> <gray>[<module>]</gray>: макс=<gold><max_us>мкс</gold>, ср=<yellow><avg_us>мкс</yellow>, вызовов=<white><calls></white>, ош=<red><errors></red></secondary>"
+
+search:
+  header: '<secondary>▋ <primary>Поиск «<secondary><query></secondary>»: <secondary><count></secondary></primary></secondary><br>'
+  empty: '<yellow>По запросу «<secondary><query></secondary>» плейсхолдеры не найдены.</yellow>'
+  entry: "<state_icon> <hover:show_text:'<secondary>Нажмите, чтобы скопировать <primary><placeholder></primary></secondary>'><click:copy_to_clipboard:'<placeholder>'><primary><placeholder></primary></click></hover> <hover:show_text:'<secondary>Нажмите, чтобы выполнить <primary>/<root> parse <key></primary></secondary>'><click:run_command:'/<root> parse <key>'><green>[▶]</green></click></hover> <hover:show_text:'<secondary>Нажмите для просмотра модуля <primary><module></primary></secondary>'><click:run_command:'/<root> module info <module>'><gray>[<module>]</gray></click></hover>"
+  entry-template: "<state_icon> <hover:show_text:'<secondary>Нажмите, чтобы скопировать <primary><placeholder></primary></secondary>'><click:copy_to_clipboard:'<placeholder>'><primary><placeholder></primary></click></hover> <hover:show_text:'<secondary>Нажмите, чтобы проверить <primary>/<root> parse <key></primary></secondary>'><click:suggest_command:'/<root> parse <key>'><yellow>[▶]</yellow></click></hover> <hover:show_text:'<secondary>Нажмите для просмотра модуля <primary><module></primary></secondary>'><click:run_command:'/<root> module info <module>'><gray>[<module>]</gray></click></hover>"
+  entry-relational: "<state_icon> <hover:show_text:'<secondary>Нажмите, чтобы скопировать <gold><placeholder></gold></secondary>'><click:copy_to_clipboard:'<placeholder>'><gold><placeholder></gold></click></hover> <hover:show_text:'<secondary>Нажмите, чтобы проверить <primary>/<root> parserel <key></primary></secondary>'><click:suggest_command:'/<root> parserel <key> '><yellow>[▶]</yellow></click></hover> <hover:show_text:'<secondary>Нажмите для просмотра модуля <primary><module></primary></secondary>'><click:run_command:'/<root> module info <module>'><gray>[<module>]</gray></click></hover>"
+
+watch:
+  started: "<primary>Предпросмотр в ActionBar запущен (<secondary><interval>мс</secondary>): <white><expr></white>. <hover:show_text:'<secondary>Нажмите, чтобы остановить</secondary>'><click:run_command:'/<root> watch stop'><red>[СТОП]</red></click></hover></primary>"
+  stopped: '<primary>Предпросмотр в ActionBar остановлен.</primary>'
+  not-running: '<yellow>У вас сейчас не запущен предпросмотр в ActionBar.</yellow>'
+
+parse:
+  player-not-found: '<red>Игрок "<secondary><player></secondary>" не найден.</red>'
+  viewer-required: '<red>При вызове из консоли необходимо указать второго игрока (viewer).</red>'
+  unresolved: '<red>Плейсхолдер <secondary><placeholder></secondary> не разрешён (отключён, неизвестен или требует игрока).</red>'
+  unresolved-console: '<red>Плейсхолдер <secondary><placeholder></secondary> не разрешён из консоли (если он требует игрока, укажите <white>[player]</white>).</red>'
+  result: '<primary><secondary><placeholder></secondary> → <white><value></white></primary>'
+
+trace:
+  header: '<secondary>▋ <primary>Трассировка <secondary><placeholder></secondary></primary></secondary><br>'
+  meta: '<secondary>Модуль: <primary><module></primary> | Совпадение: <primary><match></primary> | Кэш: <yellow><cache></yellow> | Время: <gold><elapsed_us>мкс</gold></secondary>'
+  flags: '<secondary>Контекст: <primary><context></primary> | Нет прав: <denied> | Отключён: <disabled> | Ошибка: <error></secondary>'
+  value: '<secondary>Значение → <white><value></white></secondary>'
+  null: '<пусто>'
+  context:
+    console: 'консоль'
+  cache:
+    hit: '<green>ПОПАДАНИЕ</green>'
+    miss: '<yellow>ПРОМАХ</yellow>'
+    bypass: '<gray>ПРОПУЩЕН</gray>'
+
+cache:
+  info: '<primary>Кэш плейсхолдеров: <secondary><size></secondary>/<secondary><max></secondary> записей.</primary>'
+  cleared:
+    all: '<primary>Все кэши плейсхолдеров очищены (основной, прокси и интеграции).</primary>'
+    module: '<primary>Очищен кэш плейсхолдеров для модуля <secondary><id></secondary>.</primary>'
+    player: '<primary>Очищен кэш плейсхолдеров для игрока <secondary><player></secondary>.</primary>'
+
+doctor:
+  header: '<secondary>▋ <primary>Диагностика FlectonePlaceholderControl (<secondary>v<version></secondary>, <gray><server></gray>)</primary></secondary><br>'
+  papi: '<secondary>• PlaceholderAPI: идентификатор=<primary>%<identifier>_*%</primary>, зарегистрирован=<registered></secondary>'
+  fp: '<secondary>• FlectonePulse: <status></secondary>'
+  integrations: '<secondary>• Внешние хуки: <white><summary></white></secondary>'
+  runtime: "<secondary>• Состояние: <hover:show_text:'<secondary>Нажмите, чтобы открыть <primary>/<root> modules</primary></secondary>'><click:run_command:'/<root> modules'>модули=<primary><enabled_modules>/<total_modules></primary></click></hover> (ошибки=<red><failed_modules></red>), <hover:show_text:'<secondary>Нажмите, чтобы открыть <primary>/<root> extensions</primary></secondary>'><click:run_command:'/<root> extensions'>расширения=<primary><extensions></primary></click></hover>, <hover:show_text:'<secondary>Нажмите, чтобы очистить кэш (<primary>/<root> cache clear</primary>)</secondary>'><click:suggest_command:'/<root> cache clear'>кэш=<primary><cache_size>/<cache_max></primary></click></hover>, ошибок вызовов=<red><errors></red></secondary>"
+  status:
+    ready: '<green>ГОТОВ</green>'
+    unavailable: '<red>НЕДОСТУПЕН</red>'
+
+validate:
+  ok: '<color:#98fb98>☺ Все конфиги и модули плейсхолдеров прошли проверку без ошибок.</color>'
+  header: '<secondary>▋ <primary>Проверка конфигурации (<red>ошибок: <errors></red>, <yellow>предупреждений: <warnings></yellow>): <secondary><count></secondary></primary></secondary><br>'
+  error: '<red>• [ОШИБКА]</red> <secondary><location></secondary>: <white><message></white>'
+  warning: '<yellow>• [ПРЕДУПР.]</yellow> <secondary><location></secondary>: <white><message></white>'
+  issue:
+    invalid-identifier: "Некорректный идентификатор '<value>' (должен соответствовать [a-z0-9_-]{1,32})."
+    unusual-depth: 'Необычное значение max-nested-depth: <raw> (допустимо 1..8, ограничено до <clamped>).'
+    invalid-format: "Некорректный шаблон String.format '<value>': <detail>"
+    invalid-date-pattern: "Некорректный формат даты/времени '<value>': <detail>"
+    unknown-timezone: "Неизвестный часовой пояс '<value>'."
+    empty-countdown: 'Пустое время обратного отсчёта.'
+    invalid-countdown: "Не удалось разобрать дату отсчёта '<value>' (ожидается ISO-8601, yyyy-MM-dd HH:mm:ss или Unix-секунды)."
+    threshold-order: 'Неверный порядок порогов: <a> и <b>.'
+    unknown-operator: "Неизвестный условный оператор '<value>'."
+    invalid-regex: "Некорректное регулярное выражение '<value>': <detail>"
+    invalid-day: "Неизвестный день недели '<value>'."
+    invalid-hours: "Некорректный интервал часов '<value>' (ожидается HH:mm-HH:mm)."
+    invalid-hours-time: "Некорректный формат времени в hours '<value>'."
+    proxy-parse-papi: 'Опция parse-papi включена на модуле proxy; это дважды парсит внешний вывод и небезопасно.'
+    missing-field: "Отсутствует обязательное поле '<field>'."
+    swr-no-ttl: 'stale-while-revalidate включён при cache-ttl-ms: 0 (SWR не сработает).'
+    proxy-double-cache: 'modules.proxy.cache-ttl-ms (<ttl>мс) перекрывает настройки кэша/SWR отдельных алиасов; задайте 0.'
+    empty-pipeline: 'В пайплайне не указано ни одного шага.'
+    empty-lookup-map: "Таблица соответствий 'map' пуста."
+    duplicate-key: "Дубликат ключа плейсхолдера '<key>' (также объявлен в модуле '<other>')."
+    dead-disabled-key: "Отключённая запись '<key>' не совпадает ни с одним ключом/префиксом модуля '<module>'."
+    invalid-overlay: 'Ошибка разбора YAML в оверлее: <detail>'
+
+parsetext:
+  result: '<primary>Результат → <white><value></white></primary>'
+
+static:
+  list:
+    header: '<secondary>▋ <primary>Статические плейсхолдеры: <secondary><count></secondary></primary></secondary><br>'
+    empty: '<color:#98fb98>☺ Статические плейсхолдеры не заданы.</color>'
+    locales: '(локали: <locales>)'
+    entry: "<hover:show_text:'<secondary>Нажмите, чтобы подготовить удаление <primary><key></primary></secondary>'><click:suggest_command:'/<root> static remove <key>'><color:#ff7171>☒</color></click></hover> <hover:show_text:'<secondary>Нажмите, чтобы проверить <primary>/<root> parse <key></primary></secondary>'><click:suggest_command:'/<root> parse <key>'><primary><key></primary></click></hover> <secondary>=</secondary> <white><value></white>"
+    entry-readonly: "<hover:show_text:'<secondary>Нажмите, чтобы проверить <primary>/<root> parse <key></primary></secondary>'><click:suggest_command:'/<root> parse <key>'><secondary>• <primary><key></primary></secondary></click></hover> <secondary>=</secondary> <white><value></white>"
+  set: '<primary>Сохранён статический плейсхолдер <secondary><placeholder></secondary> = <white><value></white>.</primary>'
+  removed: '<primary>Удалён статический плейсхолдер <secondary><key></secondary>.</primary>'
+  not-found: '<red>Статический плейсхолдер "<secondary><key></secondary>" не найден.</red>'
+
+proxy:
+  list:
+    header: '<secondary>▋ <primary>Прокси-алиасы: <secondary><count></secondary></primary></secondary><br>'
+    empty: '<color:#98fb98>☺ Прокси-алиасы не заданы.</color>'
+    entry: "<hover:show_text:'<secondary>Нажмите, чтобы подготовить удаление <primary><alias></primary></secondary>'><click:suggest_command:'/<root> proxy remove <alias>'><color:#ff7171>☒</color></click></hover> <hover:show_text:'<secondary>Нажмите, чтобы проверить <primary>/<root> parse <alias></primary></secondary>'><click:suggest_command:'/<root> parse <alias>'><primary><alias></primary></click></hover> <secondary>→</secondary> <white><target></white>"
+    entry-readonly: "<hover:show_text:'<secondary>Нажмите, чтобы проверить <primary>/<root> parse <alias></primary></secondary>'><click:suggest_command:'/<root> parse <alias>'><secondary>• <primary><alias></primary></secondary></click></hover> <secondary>→</secondary> <white><target></white>"
+  set: '<primary>Сохранён прокси-алиас <secondary><placeholder></secondary> → <white><target></white>.</primary>'
+  removed: '<primary>Удалён прокси-алиас <secondary><alias></secondary>.</primary>'
+  not-found: '<red>Прокси-алиас "<secondary><alias></secondary>" не найден.</red>'
+
+var:
+  scope:
+    global: 'глобально'
+  invalid-ttl: '<red>Некорректный TTL "<secondary><ttl></secondary>". Примеры: 30s, 5m, 1h, 1d, none (значения с пробелами берите в кавычки).</red>'
+  ttl-suffix: '(TTL: <ttl>)'
+  list:
+    header: '<secondary>▋ <primary>Переменные (<secondary><scope></secondary>): <secondary><count></secondary></primary></secondary><br>'
+    empty: '<color:#98fb98>☺ Переменных пока нет.</color>'
+    entry: "<hover:show_text:'<secondary>Нажмите, чтобы подготовить удаление <primary><key></primary></secondary>'><click:suggest_command:'/<root> <del_cmd>'><color:#ff7171>☒</color></click></hover> <hover:show_text:'<secondary>Нажмите, чтобы проверить <primary>/<root> <parse_cmd></primary></secondary>'><click:suggest_command:'/<root> <parse_cmd>'><primary><key></primary></click></hover> <secondary>=</secondary> <white><value></white>"
+  value: '<primary>[<secondary><scope></secondary>] <secondary><key></secondary> = <white><value></white></primary>'
+  set: '<primary>[<secondary><scope></secondary>] Задано <secondary><key></secondary> = <white><value></white>.</primary>'
+  deleted: '<primary>[<secondary><scope></secondary>] Переменная <secondary><key></secondary> удалена.</primary>'
+  cleared: '<primary>[<secondary><scope></secondary>] Очищено переменных: <secondary><count></secondary>.</primary>'
+  unset: '<yellow>[<secondary><scope></secondary>] Переменная <secondary><key></secondary> не задана.</yellow>'
+
+placeholder:
+  permanent: 'Навсегда'
+  unavailable: 'Н/Д'
+  status:
+    online: 'В сети'
+    offline: 'Не в сети'
+  compass:
+    s: 'Ю'
+    sw: 'ЮЗ'
+    w: 'З'
+    nw: 'СЗ'
+    n: 'С'
+    ne: 'СВ'
+    e: 'В'
+    se: 'ЮВ'
+
+status:
+  'on': '<green>ВКЛ</green>'
+  'off': '<red>ВЫКЛ</red>'
+  module:
+    enabled: '<green>ВКЛЮЧЁН</green>'
+    disabled_by_master: '<red>ОТКЛЮЧЁН (глобально)</red>'
+    disabled_by_config: '<yellow>ОТКЛЮЧЁН (конфиг)</yellow>'
+    disabled_by_integration: '<gold>ОТКЛЮЧЁН (интеграция)</gold>'
+    failed: '<red>ОШИБКА</red>'
+  integration:
+    active: '<green>АКТИВНА</green>'
+    disabled_by_master: '<red>ОТКЛЮЧЕНА (глобально)</red>'
+    disabled_by_config: '<yellow>ОТКЛЮЧЕНА (конфиг)</yellow>'
+    plugin_missing: '<gray>ПЛАГИН НЕ УСТАНОВЛЕН</gray>'
+    unavailable: '<red>НЕДОСТУПНА</red>'
+  extension:
+    loaded: '<green>ЗАГРУЖЕНО</green>'
+    disabled: '<yellow>ОТКЛЮЧЕНО</yellow>'
+    missing_dependency: '<gold>НЕТ ПЛАГИНА</gold>'
+    disabled_by_integration: '<gold>ИНТЕГРАЦИЯ ВЫКЛ</gold>'
+    duplicate_id: '<red>ДУБЛИКАТ ID</red>'
+    failed: '<red>ОШИБКА</red>'
+
+time:
+  days: 'д'
+  hours: 'ч'
+  mins: 'м'
+  seconds: 'с'

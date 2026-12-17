@@ -1,0 +1,362 @@
+# Master switch for all placeholder modules.
+# Setting this to false disables every module below at once.
+# Tip: for large setups you can split entries across extra *.yml files in `placeholders/`
+# (merged alphabetically on top of this file).
+enabled: true
+
+# Value returned when an active exact placeholder cannot produce a value or throws.
+fallback-value: ''
+
+# Maximum bounded entries kept in the core Caffeine placeholder cache (min 64).
+cache-max-entries: 8192
+
+# Global boolean labels used by boolean placeholders across all modules
+# (player, player_stats, flectonepulse, fp_moderation, fp_social, fp_status, luckperms, miniplaceholders).
+# Individual modules with true-label/false-label override these when non-blank.
+boolean-labels:
+  true: 'true'
+  false: 'false'
+
+# Quick syntax cheat-sheet:
+#   - Colors use MiniMessage tags (<green>, <#a6d8ff>, <fcolor:1>, <reset>).
+#   - Nested placeholders inside dynamic modules accept:
+#       {other_placeholder}          (PAPI bracket syntax)
+#       %other_placeholder%          (direct PAPI syntax)
+#       <fpc:other_key>              (native FPC tag; uses config.yml placeholder.identifier)
+#       <display_name>               (FlectonePulse message tag)
+#   - Per-locale maps ({ en: '...', ru: '...' }) switch per player when
+#     `locale-by-player: true` in config.yml (otherwise everyone uses `locale`).
+#
+# Common keys supported on every module below:
+#   enabled: true/false           - toggle the entire module
+#   cache-ttl-ms: 0               - optional TTL cache in ms (0 = disabled)
+#   parse-papi: false             - resolve nested %...% placeholders in module output
+#   permission: ''                - optional permission required for players
+#   viewer-permission: ''         - optional viewer permission for relational placeholders
+#   no-permission-value: ''       - value returned when a player lacks `permission`
+#   disabled-placeholders: [...]  - disable individual keys or prefixes (e.g. 'format_compact_' or 'fp_fcolor_*')
+modules:
+  # Admin-defined custom key -> value placeholders (%fpc_<key>%).
+  # Values can be plain strings OR per-locale maps ({ en: '...', ru: '...', default: '...' }).
+  static:
+    enabled: true
+    cache-ttl-ms: 0
+    parse-papi: true
+    disabled-placeholders: []
+    entries:
+      server_name: 'Flectone Server'
+      website: 'https://flectone.net'
+
+  # Proxy/alias wrappers for third-party PAPI placeholders with per-alias cache-ttl-ms,
+  # parameterized aliases ($1/$2/$args), pipeline steps, Stale-While-Revalidate,
+  # Circuit Breaker (max-latency-ms / failure-threshold / open-duration-ms), and relational support.
+  # Keep module-level cache-ttl-ms at 0 so per-alias cache-ttl-ms & SWR work independently.
+  proxy:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []
+    entries:
+      balance_short:
+        target: '%vault_eco_balance_formatted%'
+        fallback: '0'
+        permission: ''
+        no-permission-value: ''
+        cache-ttl-ms: 1000
+        # Optional per-alias governance settings:
+        # stale-while-revalidate: false
+        # max-latency-ms: 0
+        # failure-threshold: 3
+        # open-duration-ms: 10000
+        # relational: false
+        # pipeline: ['strip', 'trim:16']
+        # Optional template applied only when target resolves non-empty (e.g. '[%value%]').
+        format-when-non-empty: ''
+
+  # Declarative transformation pipelines (%fpc_<key>%): resolve a source expression
+  # and pass it through ordered steps (strip, upper, lower, capitalize, trim, compact,
+  # number, duration, replace, regex-replace, fallback, wrap, prefix, suffix, pad-left/right, split).
+  pipeline:
+    enabled: true
+    cache-ttl-ms: 500
+    disabled-placeholders: []
+    entries: {}
+    # Example:
+    #   clean_nick:
+    #     source: '<display_name>'
+    #     relational: false
+    #     steps:
+    #       - 'strip'
+    #       - 'trim:12'
+    #       - 'upper'
+
+  # Key -> value lookup / switch tables (%fpc_<key>%): map a source placeholder value
+  # (e.g. world name, LuckPerms group, biome) to display labels with case-insensitive matching.
+  lookup:
+    enabled: true
+    cache-ttl-ms: 500
+    disabled-placeholders: []
+    entries: {}
+    # Example:
+    #   world_pretty:
+    #     source: '{fpc_player_world}'
+    #     case-sensitive: false
+    #     default: '<gray>Unknown</gray>'
+    #     pipeline: ['trim-whitespace']
+    #     map:
+    #       world: '<green>Overworld</green>'
+    #       world_nether: '<red>Nether</red>'
+    #       world_the_end: '<light_purple>The End</light_purple>'
+
+  # Persistent runtime variables stored in variables.yml:
+  #   %fpc_var_<key>%, %fpc_pvar_<key>%,
+  #   %fpc_pvar_top_name_<key>_<pos>%, %fpc_pvar_top_value_<key>_<pos>%
+  # Managed via /fpc var <global|player> or the public Java API; reloaded on /fpc reload.
+  variables:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []
+    unset-value: ''
+
+  # Rule-based conditional placeholders (%fpc_<key>% or relational: true -> %rel_fpc_<key>%).
+  # Case filters: permission, viewer-permission, require-online, world, gamemode, same-world,
+  # max-distance, days, hours (HH:mm-HH:mm), timezone, compound trees (all / any / not),
+  # placeholder + operator (equals, not-equals, equals-ignore-case, contains, not-contains, starts-with,
+  # ends-with, matches/regex, not-matches, is-blank, not-blank, in, not-in, between, >, >=, <, <=) + value.
+  # Output / default values can be plain strings OR per-locale maps ({ en: '...', ru: '...' }).
+  conditional:
+    enabled: true
+    cache-ttl-ms: 500
+    parse-papi: true
+    disabled-placeholders: []
+    entries:
+      staff_badge:
+        permission: 'flectoneplaceholdercontrol.staff'
+        require-online: true
+        when-true: '<fcolor:1>[Staff]'
+        when-false: ''
+      world_tag:
+        cases:
+          - world: 'world_nether'
+            output: '<red>[Nether]</red>'
+          - world: 'world_the_end'
+            output: '<light_purple>[End]</light_purple>'
+        default: '<green>[Overworld]</green>'
+
+  # Dynamic text/number formatting placeholders (%fpc_format_compact_<v>%, %fpc_format_number_<dec>_<v>%,
+  # %fpc_format_duration_<sec>%, %fpc_format_plural_<n>_<one>_<few>_<many>%, %fpc_format_upper_<v>%,
+  # %fpc_format_lower_<v>%, %fpc_format_capitalize_<v>%, %fpc_format_strip_<v>%, %fpc_format_escape_<v>%,
+  # %fpc_format_trim_<len>_<v>%, %fpc_format_fallback_<def>_<v>%).
+  # Also controls shared defaults for `compact`, `number`, and `trim` pipeline steps.
+  format:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []
+    ellipsis: '...'
+    number-separators:
+      grouping: ','
+      decimal: '.'
+    compact-suffixes:
+      thousand: 'k'
+      million: 'M'
+      billion: 'B'
+      trillion: 'T'
+
+  # Configurable progress bars (%fpc_bar_<name>% and %fpc_bar_<cur>_<max>_<len>%).
+  progress:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []
+    defaults:
+      symbol: '|'
+      completed-color: '<fcolor:1>'
+      remaining-color: '<gray>'
+      # Rounding mode: 'round', 'floor', or 'ceil'.
+      rounding: 'round'
+      # Optional tag appended at the end of every bar to prevent color bleeding (e.g. '<reset>').
+      reset-tag: '<reset>'
+    bars:
+      health:
+        # Note: adjust 'fpc' prefix if you change placeholder.identifier in config.yml.
+        current: '{fpc_stat_health}'
+        max: '{fpc_stat_max_health}'
+        length: 10
+        symbol: '■'
+        completed-color: '<red>'
+        remaining-color: '<dark_gray>'
+
+  # Safe arithmetic expressions (%fpc_math_<expr>% and %fpc_math_<0-8>_<expr>%).
+  # Functions: round, floor, ceil, abs, sqrt, min, max, pow, mod. Supports scientific notation, commas, and nested {...}.
+  math:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []
+    default-precision: 2
+    trim-trailing-zeros: true
+    invalid-output: '0'
+
+  # Real-world clock, timezone, and named countdown timers (%fpc_time_*%, %fpc_countdown_<name>%).
+  # Countdowns support ISO-8601, 'yyyy-MM-dd HH:mm:ss', or Unix epoch seconds; finished-text can be a per-locale map.
+  time:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []
+    timezone: ''
+    time-format: 'HH:mm:ss'
+    date-format: 'yyyy-MM-dd'
+    countdowns:
+      new_year:
+        target: '2027-01-01 00:00:00'
+        timezone: 'UTC'
+        finished-text:
+          en: 'Happy New Year!'
+          ru: 'С Новым годом!'
+
+  # Threshold-colored status placeholders (%fpc_color_ping%, %fpc_color_tps%, %fpc_color_health%, %fpc_color_food%).
+  colored_stats:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []
+    # Appended after colored values so color doesn't bleed into following text.
+    reset-tag: '<reset>'
+    decimal-format: '%.1f'
+    colors:
+      good: '<green>'
+      medium: '<yellow>'
+      bad: '<red>'
+    thresholds:
+      ping:
+        good-max: 60
+        medium-max: 150
+      tps:
+        good-min: 19.0
+        medium-min: 16.0
+      health:
+        good-ratio: 0.6
+        medium-ratio: 0.3
+      food:
+        good-min: 14
+        medium-min: 7
+
+  # Localized player-context placeholders (%fpc_player_name%, %fpc_player_display_name%, %fpc_player_status%,
+  # %fpc_player_locale%, %fpc_player_online%, %fpc_player_world%, %fpc_player_gamemode%).
+  player:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []
+    # Leave online/offline blank to use localized strings from localizations/messages_*.yml.
+    formats:
+      online: ''
+      offline: ''
+
+  # Player gameplay stats (%fpc_stat_health%, %fpc_stat_x/y/z%, %fpc_stat_biome%, %fpc_stat_direction%, %fpc_stat_hand%,
+  # plus relational %rel_fpc_distance% and %rel_fpc_same_world%). Compass labels come from localizations/messages_*.yml.
+  player_stats:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []
+    number-format: '%.1f'
+    different-world-value: '-1'
+    empty-hand-label: 'AIR'
+    # Leave blank to inherit top-level boolean-labels.
+    true-label: ''
+    false-label: ''
+
+  # Server telemetry placeholders (%fpc_server_online%, %fpc_server_max%, %fpc_server_tps%, %fpc_server_tps_5m%,
+  # %fpc_server_tps_15m%, %fpc_server_mspt%, %fpc_server_ram_used/max/percent%, %fpc_server_uptime%,
+  # %fpc_server_world_online_<world>%, %fpc_server_status%).
+  server:
+    enabled: true
+    cache-ttl-ms: 1000
+    disabled-placeholders: []
+    # Leave blank to use localized 'placeholder.status.online' / 'placeholder.unavailable'.
+    status-label: ''
+    tps-format: '%.1f'
+    mspt-format: '%.1f'
+    mspt-unavailable: ''
+    ram-percent-format: '%.0f'
+
+  # Frame-based animations and random values (%fpc_animate_<name>%, %fpc_random_<min>_<max>%, %fpc_random_list_<name>%).
+  animation:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []
+    animations:
+      title:
+        interval-ms: 750
+        frames:
+          - '<fcolor:1>Flectone'
+          - '<fcolor:2>Flectone'
+    random-lists:
+      tips:
+        - 'Use /fpc modules to view active modules!'
+        - 'Drop extension JARs into extensions/!'
+
+  # FlectonePulse core & relational placeholders (%fpc_fp_ready%, %fpc_fp_server_id%, %fpc_fp_vanished%,
+  # %fpc_fp_fcolor_<n>%, %fpc_fp_fcolor_see_<n>%, %fpc_fp_fcolor_out_<n>%, %rel_fpc_fp_ignored%, %rel_fpc_fp_can_see%).
+  flectonepulse:
+    enabled: true
+    cache-ttl-ms: 1000
+    disabled-placeholders: []
+    fallback-server-id: 'default'
+
+  # FlectonePulse moderation placeholders (%fpc_fp_is_muted%, %fpc_fp_mute_reason%, %fpc_fp_mute_remaining%,
+  # %fpc_fp_mute_moderator%, %fpc_fp_is_banned%, %fpc_fp_ban_reason%, %fpc_fp_ban_remaining%, %fpc_fp_warns_count%, ...).
+  fp_moderation:
+    enabled: true
+    cache-ttl-ms: 2000
+    disabled-placeholders: []
+    # Leave permanent-label blank to use localized 'placeholder.permanent'; none-label defaults to empty string.
+    permanent-label: ''
+    none-label: ''
+
+  # FlectonePulse social placeholders (%fpc_fp_mail_count%, %fpc_fp_ignore_count%, %fpc_fp_nickname%,
+  # %fpc_fp_chat_name%, %fpc_fp_locale%, %fpc_fp_is_afk%, %fpc_fp_afk_badge%, %fpc_fp_is_stream%, %fpc_fp_stream_badge%).
+  fp_social:
+    enabled: true
+    cache-ttl-ms: 1000
+    disabled-placeholders: []
+    badges:
+      afk: '[AFK]'
+      stream: '[LIVE]'
+
+  # FlectonePulse playtime placeholders (%fpc_fp_playtime_seconds%, %fpc_fp_playtime_hours%,
+  # %fpc_fp_playtime_formatted%, %fpc_fp_playtime_sessions%, %fpc_fp_first_join%, %fpc_fp_last_join%,
+  # %fpc_fp_toponline_time_<pos>%, %fpc_fp_toponline_name_<pos>%).
+  fp_playtime:
+    enabled: true
+    cache-ttl-ms: 2000
+    disabled-placeholders: []
+    date-format: 'yyyy-MM-dd HH:mm'
+    timezone: ''
+    max-top-position: 100
+
+  # FlectonePulse status placeholders (%fpc_fp_online_visible%, %fpc_fp_maintenance%,
+  # %fpc_fp_maintenance_badge%, %fpc_fp_module_enabled_<module>%).
+  fp_status:
+    enabled: true
+    cache-ttl-ms: 1000
+    disabled-placeholders: []
+    maintenance-badge: '[MAINTENANCE]'
+
+  # Optional third-party integration modules (also gated by integrations.yml).
+  luckperms:
+    enabled: true
+    cache-ttl-ms: 2000
+    disabled-placeholders: []
+    # Leave blank to inherit top-level boolean-labels.
+    true-label: ''
+    false-label: ''
+    # Leave blank to use localized 'placeholder.permanent'.
+    permanent-label: ''
+    none-label: ''
+
+  vault:
+    enabled: true
+    cache-ttl-ms: 2000
+    disabled-placeholders: []
+    balance-format: '%.2f'
+
+  miniplaceholders:
+    enabled: true
+    cache-ttl-ms: 0
+    disabled-placeholders: []

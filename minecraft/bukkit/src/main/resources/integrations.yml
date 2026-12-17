@@ -1,0 +1,32 @@
+# Toggle FlectonePulse integration features and optional third-party plugin
+# integrations independently without removing the plugins themselves.
+# Turning off the root `enabled` switch disables every section below.
+# Note: PlaceholderAPI and FlectonePulse remain mandatory dependencies in plugin.yml.
+
+enabled: true
+
+flectonepulse:
+  enabled: true
+  # Resolve <fcolor:N> from FlectonePulse's message.yml default palette.
+  colors: true
+  # Route player command replies through FlectonePulse's MessageDispatcher.
+  message-dispatch: true
+  # React to FlectonePulse reload/ready lifecycle events.
+  lifecycle-sync: true
+  # Resolve native <<identifier>:key> and <rel_<identifier>:key> tags directly inside FlectonePulse's message pipeline.
+  # Players typing tags in chat also require permission `flectoneplaceholdercontrol.chat.tags` (default: op).
+  native-tags: true
+
+# Optional third-party integrations (safe to leave enabled even if not installed).
+integrations:
+  luckperms:
+    enabled: true
+  vault:
+    enabled: true
+  miniplaceholders:
+    enabled: true
+    # Serialization format for MiniPlaceholders outputs: 'minimessage' (preserves colors/gradients) or 'plain'.
+    output-format: 'minimessage'
+    # Publish FlectonePlaceholderControl placeholders back into MiniPlaceholders as native tags
+    # (<fpc_<key>>, <fpc_p:key>, <fpc_g:key>, <fpc_rel:key>) for other MiniMessage plugins.
+    register-expansion: true

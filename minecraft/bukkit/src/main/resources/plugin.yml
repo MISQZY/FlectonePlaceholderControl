@@ -1,0 +1,75 @@
+name: FlectonePlaceholderControl
+version: '${pluginVersion}'
+main: org.misqzy.flectoneplaceholdercontrol.bukkit.FlectonePlaceholderControlPlugin
+api-version: '1.20.5'
+folia-supported: true
+authors: [MISQZY]
+description: Modular, configurable PlaceholderAPI addon for FlectonePulse.
+depend: [PlaceholderAPI, FlectonePulse]
+softdepend: [LuckPerms, Vault, MiniPlaceholders]
+
+# Runtime dependencies resolved automatically by Spigot/Paper's built-in LibraryLoader
+# (keeps the plugin JAR lightweight without shading or Unsafe classloader hacks).
+libraries:
+  - 'com.google.inject:guice:${guiceVersion}'
+  - 'com.github.ben-manes.caffeine:caffeine:${caffeineVersion}'
+  - 'org.incendo:cloud-core:${cloudCoreVersion}'
+  - 'org.incendo:cloud-bukkit:${cloudBukkitVersion}'
+  - 'net.kyori:adventure-api:${adventureVersion}'
+  - 'net.kyori:adventure-text-minimessage:${adventureVersion}'
+  - 'org.yaml:snakeyaml:${snakeyamlVersion}'
+
+permissions:
+  flectoneplaceholdercontrol.*:
+    description: Grants all FlectonePlaceholderControl permissions.
+    default: op
+    children:
+      flectoneplaceholdercontrol.admin: true
+      flectoneplaceholdercontrol.chat.tags: true
+      flectoneplaceholdercontrol.update-notify: true
+  flectoneplaceholdercontrol.admin:
+    description: Grants all FlectonePlaceholderControl administrative permissions.
+    default: op
+    children:
+      flectoneplaceholdercontrol.admin.reload: true
+      flectoneplaceholdercontrol.admin.modules: true
+      flectoneplaceholdercontrol.admin.module.toggle: true
+      flectoneplaceholdercontrol.admin.integrations: true
+      flectoneplaceholdercontrol.admin.integration.toggle: true
+      flectoneplaceholdercontrol.admin.extensions: true
+      flectoneplaceholdercontrol.admin.stats: true
+      flectoneplaceholdercontrol.admin.parse: true
+      flectoneplaceholdercontrol.admin.var: true
+  flectoneplaceholdercontrol.admin.reload:
+    description: Reload FlectonePlaceholderControl configuration, modules, integrations, localizations, and clear caches.
+    default: op
+  flectoneplaceholdercontrol.admin.modules:
+    description: Inspect and search placeholder modules, static placeholders, and proxy aliases via /fpc modules, /fpc search, /fpc module info, /fpc static list, and /fpc proxy list.
+    default: op
+  flectoneplaceholdercontrol.admin.module.toggle:
+    description: Toggle modules/keys, edit module settings, and manage static/proxy entries via /fpc module, /fpc static, and /fpc proxy.
+    default: op
+  flectoneplaceholdercontrol.admin.integrations:
+    description: Inspect integration states, run diagnostics, and lint configs via /fpc integrations, /fpc doctor, and /fpc validate.
+    default: op
+  flectoneplaceholdercontrol.admin.integration.toggle:
+    description: Enable or disable integrations in integrations.yml via /fpc integration.
+    default: op
+  flectoneplaceholdercontrol.admin.extensions:
+    description: Inspect and reload external placeholder extension JARs via /fpc extensions.
+    default: op
+  flectoneplaceholdercontrol.admin.stats:
+    description: View per-module and slowest-key profiler stats, reset stats, and check cache info via /fpc stats, /fpc stats slow, and /fpc cache info.
+    default: op
+  flectoneplaceholdercontrol.chat.tags:
+    description: Allow using native <fpc:...> tags inside player chat messages.
+    default: op
+  flectoneplaceholdercontrol.admin.parse:
+    description: Test-resolve, trace, and live-watch placeholders via /fpc parse, /fpc parserel, /fpc parsetext, /fpc watch, and /fpc trace.
+    default: op
+  flectoneplaceholdercontrol.admin.var:
+    description: Manage persistent global and per-player runtime variables via /fpc var.
+    default: op
+  flectoneplaceholdercontrol.update-notify:
+    description: Receive in-game notification when a newer plugin version is available.
+    default: op

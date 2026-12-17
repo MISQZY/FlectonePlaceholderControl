@@ -1,0 +1,305 @@
+# MiniMessage-formatted localization strings.
+# <primary>/<secondary> pull from config.yml's colors.primary/colors.secondary.
+# <fcolor:N> pulls from FlectonePulse's default palette when enabled in integrations.yml.
+
+command:
+  players-only: '<red>This command can only be used by a player.</red>'
+  no-permission: '<red>You don''t have permission to use this command.</red>'
+  error: '<red>Something went wrong running that command. Check the server console.</red>'
+  invalid-argument: "<hover:show_text:'<secondary>Click to retry</secondary>'><click:suggest_command:'<command>'><red>Invalid argument:</red> <white><reason></white></click></hover>"
+  invalid-syntax: |-
+    <secondary>┌</secondary>
+    <secondary>│ Usage →</secondary>
+    <secondary>│</secondary> <hover:show_text:'<secondary>Use <br><primary><usage></primary></secondary>'><click:suggest_command:'<command>'><primary><usage></primary></click></hover>
+    <secondary>└</secondary>
+
+help:
+  header: '<secondary>▋ <primary>FlectonePlaceholderControl <secondary>v<version></secondary> (<secondary>%<identifier>_*%</secondary>): <secondary><count></secondary></primary></secondary><br>'
+  entry: "<hover:show_text:'<secondary>Click to insert <primary>/<root> <suggest></primary></secondary>'><click:suggest_command:'/<root> <suggest>'><secondary>• <primary>/<root> <cmd></primary> — <desc></secondary></click></hover>"
+  desc:
+    reload: 'Reload configs, modules, integrations, variables, and extensions'
+    modules: 'List all placeholder modules and status'
+    module: 'Inspect, toggle, or edit a module and its keys'
+    integrations: 'List FlectonePulse and third-party integration states'
+    integration: 'Enable or disable an integration in integrations.yml'
+    extensions: 'List, inspect, or reload external extension JARs'
+    stats: 'View slowest keys, module stats, or reset profiler'
+    search: 'Search placeholders across all modules by keyword'
+    parse: 'Test-resolve a standard placeholder'
+    parserel: 'Test-resolve a relational placeholder between two players'
+    parsetext: 'Parse a full line containing %...% and <<identifier>:...> tags'
+    watch: 'Live-preview a placeholder or text in your ActionBar'
+    trace: 'Trace module match, cache hit/miss, permission, and latency'
+    cache: 'Inspect or clear all placeholder caches'
+    doctor: 'Run a full health diagnostic check'
+    validate: 'Lint configs and placeholders for errors or duplicates'
+    static: 'Manage static placeholders in-game'
+    proxy: 'Manage proxy aliases in-game'
+    var: 'Manage persistent global and player variables'
+
+admin:
+  reloaded: |-
+    <hover:show_text:'<secondary>Click to reload again</secondary>'><click:run_command:'/<root> reload'><primary><secondary>FlectonePlaceholderControl</secondary> reloaded in <secondary><time></secondary>.</primary></click></hover>
+  reloaded-issues: "<yellow>⚠ Config check found <red><errors> error(s)</red>, <yellow><warnings> warning(s)</yellow>. <hover:show_text:'<secondary>Click to run <primary>/<root> validate</primary></secondary>'><click:run_command:'/<root> validate'><primary><u>[Inspect]</u></primary></click></hover></yellow>"
+  update-available: |-
+    <primary>A new <secondary>FlectonePlaceholderControl</secondary> version is available: <secondary><latest></secondary> (you have <secondary><current></secondary>). <hover:show_text:'<secondary>Click to open GitHub tags</secondary>'><click:open_url:'<url>'><secondary><u>Download</u></secondary></click></hover></primary>
+
+list:
+  null-page: '<red>This page doesn''t exist.</red>'
+  footer: "<br><secondary>▋ <hover:show_text:'<secondary>Previous page (<primary><prev_page></primary>)</secondary>'><click:run_command:'<command> <prev_page>'>←</click></hover> <primary>Page: <secondary><current_page>/<last_page></secondary></primary> <hover:show_text:'<secondary>Next page (<primary><next_page></primary>)</secondary>'><click:run_command:'<command> <next_page>'>→</click></hover></secondary>"
+  footer-single: '<br><secondary>▋ <primary>Page: <secondary><current_page>/<last_page></secondary></primary></secondary>'
+  state:
+    enabled: '<color:#98fb98>✔</color>'
+    disabled: '<color:#ff7171>☒</color>'
+  action:
+    enable: 'enable'
+    disable: 'disable'
+
+modules:
+  header: '<secondary>▋ <primary>Placeholder Modules (<secondary>%<identifier>_*%</secondary>): <secondary><count></secondary></primary></secondary><br>'
+  empty: '<color:#98fb98>☺ No placeholder modules registered.</color>'
+  entry: "<hover:show_text:'<secondary>Click to <primary><toggle_label></primary> module <primary><id></primary></secondary>'><click:run_command:'/<root> module <toggle_action> <id>'><state_icon></click></hover> <hover:show_text:'<secondary><description><br>Click to inspect <primary><id></primary></secondary>'><click:run_command:'/<root> module info <id>'><primary><id></primary> [<status>] <gray>(<count>)</gray></click></hover> <secondary>— <description></secondary>"
+  entry-readonly: "<state_icon> <hover:show_text:'<secondary><description><br>Click to inspect <primary><id></primary></secondary>'><click:run_command:'/<root> module info <id>'><primary><id></primary> [<status>] <gray>(<count>)</gray></click></hover> <secondary>— <description></secondary>"
+
+module:
+  toggle:
+    unknown: '<red>Unknown placeholder module "<secondary><id></secondary>".</red>'
+    enabled: '<primary>Module <secondary><id></secondary> enabled in placeholders.yml (status: <status>).</primary>'
+    disabled: '<primary>Module <secondary><id></secondary> disabled in placeholders.yml (status: <status>).</primary>'
+    failed: '<red>Failed to update placeholders.yml for module "<secondary><id></secondary>".</red>'
+  key:
+    disabled: '<primary>Disabled placeholder key <secondary><key></secondary> on module <secondary><id></secondary>.</primary>'
+    enabled: '<primary>Re-enabled placeholder key <secondary><key></secondary> on module <secondary><id></secondary>.</primary>'
+  property:
+    updated: '<primary>Updated <secondary><id>.<property></secondary> = <white><value></white>.</primary>'
+    invalid: '<red>Invalid property or value: <secondary><id>.<property></secondary> = <white><value></white>.</red>'
+  info:
+    header: "<secondary>▋ <hover:show_text:'<secondary>Click to <primary><toggle_label></primary> module <primary><id></primary></secondary>'><click:run_command:'/<root> module <toggle_action> <id>'><state_icon></click></hover> <primary>Module <secondary><id></secondary> [<status>] (<secondary><count></secondary>)</primary></secondary><br>"
+    header-readonly: '<secondary>▋ <state_icon> <primary>Module <secondary><id></secondary> [<status>] (<secondary><count></secondary>)</primary></secondary><br>'
+    settings: "<secondary><hover:show_text:'<secondary>Click to edit <primary>ttl</primary></secondary>'><click:suggest_command:'/<root> module set <id> ttl '>TTL: <primary><ttl>ms</primary></click></hover> | <hover:show_text:'<secondary>Click to edit <primary>parse-papi</primary></secondary>'><click:suggest_command:'/<root> module set <id> parse-papi '>parse-papi: <parse_papi></click></hover> | <hover:show_text:'<secondary>Click to edit <primary>permission</primary></secondary>'><click:suggest_command:'/<root> module set <id> permission '>perm: <primary><permission></primary></click></hover> | calls: <primary><calls></primary></secondary>"
+    perms: '<secondary>Viewer perm: <primary><viewer_permission></primary> | no-perm value: <white><no_perm_value></white></secondary>'
+    disabled: '<secondary>Disabled keys: <yellow><keys></yellow></secondary>'
+    placeholder: "<secondary>  • <hover:show_text:'<secondary>Click to copy <primary><placeholder></primary></secondary>'><click:copy_to_clipboard:'<placeholder>'><primary><placeholder></primary></click></hover> <hover:show_text:'<secondary>Click to run <primary>/<root> parse <key></primary></secondary>'><click:run_command:'/<root> parse <key>'><green>[▶]</green></click></hover></secondary>"
+    placeholder-template: "<secondary>  • <hover:show_text:'<secondary>Click to copy <primary><placeholder></primary></secondary>'><click:copy_to_clipboard:'<placeholder>'><primary><placeholder></primary></click></hover> <hover:show_text:'<secondary>Click to test <primary>/<root> parse <key></primary></secondary>'><click:suggest_command:'/<root> parse <key>'><yellow>[▶]</yellow></click></hover></secondary>"
+    relational: "<secondary>  • <hover:show_text:'<secondary>Click to copy <gold><placeholder></gold></secondary>'><click:copy_to_clipboard:'<placeholder>'><gold><placeholder></gold></click></hover> <hover:show_text:'<secondary>Click to test <primary>/<root> parserel <key></primary></secondary>'><click:suggest_command:'/<root> parserel <key> '><yellow>[▶]</yellow></click></hover></secondary>"
+  description:
+    static: 'Static custom placeholders (with optional per-locale maps)'
+    proxy: 'Governed aliases for external PAPI placeholders (TTL, SWR, breaker, pipelines)'
+    pipeline: 'Declarative multi-step transformation pipelines'
+    lookup: 'Key-to-value lookup and switch tables'
+    variables: 'Persistent global and per-player runtime variables'
+    conditional: 'Rule-based conditional placeholders (boolean trees, schedules, relational)'
+    format: 'Dynamic number and text transformation placeholders'
+    progress: 'Configurable and inline progress bars'
+    math: 'Safe arithmetic expression evaluator'
+    time: 'Clock, timezone, and named countdown timers'
+    colored_stats: 'Threshold-colored ping, TPS, health, and food indicators'
+    player: 'Localized player context placeholders'
+    player_stats: 'Player health, food, XP, coordinates, biome, compass, and item'
+    server: 'Server telemetry placeholders (online, max, TPS, MSPT, RAM, uptime, worlds)'
+    animation: 'Frame-based animations and random selectors'
+    flectonepulse: 'FlectonePulse state, fcolors, and relational placeholders'
+    fp_moderation: 'FlectonePulse mute, ban, and warn placeholders'
+    fp_social: 'FlectonePulse mail, ignores, nickname, chat, AFK, and stream'
+    fp_playtime: 'FlectonePulse playtime, sessions, first/last join, and top time'
+    fp_status: 'FlectonePulse visible online count, maintenance, and module status'
+    luckperms: 'LuckPerms group, prefix, suffix, weight, and meta placeholders'
+    vault: 'Vault economy, chat, and group placeholders'
+    miniplaceholders: 'MiniPlaceholders bridge placeholders'
+
+integrations:
+  header: '<secondary>▋ <primary>Integrations (<secondary>integrations.yml</secondary>): <secondary><count></secondary></primary></secondary><br>'
+  flectonepulse: "<secondary>• <primary>flectonepulse</primary>: <hover:show_text:'<secondary>Click to <primary><enabled_label></primary> <primary>flectonepulse</primary></secondary>'><click:run_command:'/<root> integration <enabled_action> flectonepulse'>enabled=<enabled></click></hover>, <hover:show_text:'<secondary>Click to <primary><colors_label></primary> <primary>flectonepulse.colors</primary></secondary>'><click:run_command:'/<root> integration <colors_action> flectonepulse.colors'>colors=<colors></click></hover>, <hover:show_text:'<secondary>Click to <primary><dispatch_label></primary> <primary>flectonepulse.dispatch</primary></secondary>'><click:run_command:'/<root> integration <dispatch_action> flectonepulse.dispatch'>dispatch=<dispatch></click></hover>, <hover:show_text:'<secondary>Click to <primary><sync_label></primary> <primary>flectonepulse.sync</primary></secondary>'><click:run_command:'/<root> integration <sync_action> flectonepulse.sync'>sync=<sync></click></hover>, <hover:show_text:'<secondary>Click to <primary><tags_label></primary> <primary>flectonepulse.tags</primary></secondary>'><click:run_command:'/<root> integration <tags_action> flectonepulse.tags'>tags=<tags></click></hover></secondary>"
+  flectonepulse-readonly: '<secondary>• <primary>flectonepulse</primary>: enabled=<enabled>, colors=<colors>, dispatch=<dispatch>, sync=<sync>, tags=<tags></secondary>'
+  entry: "<hover:show_text:'<secondary>Click to <primary><toggle_label></primary> <primary><id></primary></secondary>'><click:run_command:'/<root> integration <toggle_action> <id>'><state_icon></click></hover> <primary><id></primary>: <status>"
+  entry-readonly: '<state_icon> <primary><id></primary>: <status>'
+
+integration:
+  toggle:
+    unknown: '<red>Unknown integration "<secondary><id></secondary>".</red>'
+    enabled: '<primary>Integration <secondary><id></secondary> enabled in integrations.yml (status: <status>).</primary>'
+    disabled: '<primary>Integration <secondary><id></secondary> disabled in integrations.yml (status: <status>).</primary>'
+    failed: '<red>Failed to update integrations.yml for "<secondary><id></secondary>".</red>'
+
+extensions:
+  header: '<secondary>▋ <primary>Extensions (<secondary><directory>/</secondary>): <secondary><count></secondary></primary></secondary><br>'
+  empty: '<color:#98fb98>☺ No extension JARs found in <directory>/.</color>'
+  entry: "<primary><name></primary> <gray>v<version> by <author></gray> [<status>] <hover:show_text:'<secondary>Modules: <primary><modules></primary><br>JAR: <primary><file></primary><br>Click for details</secondary>'><click:run_command:'/<root> extensions info <id>'><primary>[INFO]</primary></click></hover>"
+  reloaded: '<primary>Reloaded <secondary><count></secondary> extension(s) in <secondary><time></secondary>.</primary>'
+  unknown: '<red>Extension "<secondary><id></secondary>" was not found.</red>'
+  info:
+    header: '<secondary>▋ <primary>Extension <secondary><name></secondary> <gray>v<version></gray></primary></secondary><br>'
+    meta: '<secondary>ID: <primary><id></primary> | Author: <primary><author></primary> | JAR: <primary><file></primary> | Status: <status></secondary>'
+    modules: '<secondary>Modules: <primary><modules></primary></secondary>'
+    detail: '<secondary>Detail: <red><detail></red></secondary>'
+
+stats:
+  header: '<secondary>▋ <primary>Module Profiler Stats: <secondary><count></secondary></primary></secondary><br>'
+  empty: '<color:#98fb98>☺ No placeholder resolutions recorded yet.</color>'
+  entry: "<secondary>• <hover:show_text:'<secondary>Click to inspect module <primary><id></primary></secondary>'><click:run_command:'/<root> module info <id>'><primary><id></primary></click></hover>: calls=<white><calls></white>, cache=<green><hit_rate></green>, avg=<yellow><avg_us>µs</yellow>, max=<gold><max_us>µs</gold>, err=<red><errors></red></secondary>"
+  reset: '<primary>Module and per-key profiler statistics have been reset.</primary>'
+  slow:
+    header: '<secondary>▋ <primary>Slowest Placeholder Keys: <secondary><count></secondary></primary></secondary><br>'
+    entry: "<secondary>• <hover:show_text:'<secondary>Click to trace <primary>/<root> trace <trace_key> nocache</primary></secondary>'><click:suggest_command:'/<root> trace <trace_key> nocache'><primary><placeholder></primary></click></hover> <gray>[<module>]</gray>: max=<gold><max_us>µs</gold>, avg=<yellow><avg_us>µs</yellow>, calls=<white><calls></white>, err=<red><errors></red></secondary>"
+
+search:
+  header: '<secondary>▋ <primary>Search "<secondary><query></secondary>": <secondary><count></secondary></primary></secondary><br>'
+  empty: '<yellow>No placeholders matched "<secondary><query></secondary>".</yellow>'
+  entry: "<state_icon> <hover:show_text:'<secondary>Click to copy <primary><placeholder></primary></secondary>'><click:copy_to_clipboard:'<placeholder>'><primary><placeholder></primary></click></hover> <hover:show_text:'<secondary>Click to run <primary>/<root> parse <key></primary></secondary>'><click:run_command:'/<root> parse <key>'><green>[▶]</green></click></hover> <hover:show_text:'<secondary>Click to inspect module <primary><module></primary></secondary>'><click:run_command:'/<root> module info <module>'><gray>[<module>]</gray></click></hover>"
+  entry-template: "<state_icon> <hover:show_text:'<secondary>Click to copy <primary><placeholder></primary></secondary>'><click:copy_to_clipboard:'<placeholder>'><primary><placeholder></primary></click></hover> <hover:show_text:'<secondary>Click to test <primary>/<root> parse <key></primary></secondary>'><click:suggest_command:'/<root> parse <key>'><yellow>[▶]</yellow></click></hover> <hover:show_text:'<secondary>Click to inspect module <primary><module></primary></secondary>'><click:run_command:'/<root> module info <module>'><gray>[<module>]</gray></click></hover>"
+  entry-relational: "<state_icon> <hover:show_text:'<secondary>Click to copy <gold><placeholder></gold></secondary>'><click:copy_to_clipboard:'<placeholder>'><gold><placeholder></gold></click></hover> <hover:show_text:'<secondary>Click to test <primary>/<root> parserel <key></primary></secondary>'><click:suggest_command:'/<root> parserel <key> '><yellow>[▶]</yellow></click></hover> <hover:show_text:'<secondary>Click to inspect module <primary><module></primary></secondary>'><click:run_command:'/<root> module info <module>'><gray>[<module>]</gray></click></hover>"
+
+watch:
+  started: "<primary>Live ActionBar watch started (<secondary><interval>ms</secondary>): <white><expr></white>. <hover:show_text:'<secondary>Click to stop watching</secondary>'><click:run_command:'/<root> watch stop'><red>[STOP]</red></click></hover></primary>"
+  stopped: '<primary>Live ActionBar watch stopped.</primary>'
+  not-running: '<yellow>You do not have an active ActionBar watch running.</yellow>'
+
+parse:
+  player-not-found: '<red>Player "<secondary><player></secondary>" was not found.</red>'
+  viewer-required: '<red>Specify a viewer player when running relational parse from console.</red>'
+  unresolved: '<red>Placeholder <secondary><placeholder></secondary> did not resolve (disabled, unknown, or requires a player).</red>'
+  unresolved-console: '<red>Placeholder <secondary><placeholder></secondary> did not resolve from console (if it requires a player, specify <white>[player]</white>).</red>'
+  result: '<primary><secondary><placeholder></secondary> → <white><value></white></primary>'
+
+trace:
+  header: '<secondary>▋ <primary>Trace <secondary><placeholder></secondary></primary></secondary><br>'
+  meta: '<secondary>Module: <primary><module></primary> | Match: <primary><match></primary> | Cache: <yellow><cache></yellow> | Time: <gold><elapsed_us>µs</gold></secondary>'
+  flags: '<secondary>Context: <primary><context></primary> | Perm denied: <denied> | Disabled: <disabled> | Error: <error></secondary>'
+  value: '<secondary>Value → <white><value></white></secondary>'
+  null: '<null>'
+  context:
+    console: 'console'
+  cache:
+    hit: '<green>HIT</green>'
+    miss: '<yellow>MISS</yellow>'
+    bypass: '<gray>BYPASS</gray>'
+
+cache:
+  info: '<primary>Placeholder cache: <secondary><size></secondary>/<secondary><max></secondary> entries.</primary>'
+  cleared:
+    all: '<primary>Cleared all placeholder caches (core, proxy, and integrations).</primary>'
+    module: '<primary>Cleared cached placeholder entries for module <secondary><id></secondary>.</primary>'
+    player: '<primary>Cleared cached placeholder entries for player <secondary><player></secondary>.</primary>'
+
+doctor:
+  header: '<secondary>▋ <primary>FlectonePlaceholderControl Doctor (<secondary>v<version></secondary>, <gray><server></gray>)</primary></secondary><br>'
+  papi: '<secondary>• PlaceholderAPI: identifier=<primary>%<identifier>_*%</primary>, registered=<registered></secondary>'
+  fp: '<secondary>• FlectonePulse: <status></secondary>'
+  integrations: '<secondary>• External hooks: <white><summary></white></secondary>'
+  runtime: "<secondary>• Runtime: <hover:show_text:'<secondary>Click to open <primary>/<root> modules</primary></secondary>'><click:run_command:'/<root> modules'>modules=<primary><enabled_modules>/<total_modules></primary></click></hover> (failed=<red><failed_modules></red>), <hover:show_text:'<secondary>Click to open <primary>/<root> extensions</primary></secondary>'><click:run_command:'/<root> extensions'>extensions=<primary><extensions></primary></click></hover>, <hover:show_text:'<secondary>Click to clear cache (<primary>/<root> cache clear</primary>)</secondary>'><click:suggest_command:'/<root> cache clear'>cache=<primary><cache_size>/<cache_max></primary></click></hover>, errors=<red><errors></red></secondary>"
+  status:
+    ready: '<green>READY</green>'
+    unavailable: '<red>UNAVAILABLE</red>'
+
+validate:
+  ok: '<color:#98fb98>☺ All configuration files and placeholder modules passed validation with 0 issues.</color>'
+  header: '<secondary>▋ <primary>Validation Report (<red><errors> error(s)</red>, <yellow><warnings> warning(s)</yellow>): <secondary><count></secondary></primary></secondary><br>'
+  error: '<red>• [ERROR]</red> <secondary><location></secondary>: <white><message></white>'
+  warning: '<yellow>• [WARN]</yellow> <secondary><location></secondary>: <white><message></white>'
+  issue:
+    invalid-identifier: "Invalid identifier '<value>' (must match [a-z0-9_-]{1,32})."
+    unusual-depth: 'Unusual max-nested-depth: <raw> (valid range 1..8, clamped to <clamped>).'
+    invalid-format: "Invalid String.format pattern '<value>': <detail>"
+    invalid-date-pattern: "Invalid date/time pattern '<value>': <detail>"
+    unknown-timezone: "Unknown timezone '<value>'."
+    empty-countdown: 'Empty countdown timestamp.'
+    invalid-countdown: "Unparseable countdown target '<value>' (expected ISO-8601, yyyy-MM-dd HH:mm:ss, or epoch seconds)."
+    threshold-order: 'Inverted thresholds: <a> vs <b>.'
+    unknown-operator: "Unknown conditional operator '<value>'."
+    invalid-regex: "Invalid regex '<value>': <detail>"
+    invalid-day: "Invalid day of week '<value>'."
+    invalid-hours: "Invalid hours window '<value>' (expected HH:mm-HH:mm)."
+    invalid-hours-time: "Invalid time format in hours '<value>'."
+    proxy-parse-papi: 'parse-papi is enabled on proxy module; this double-parses external output and is unsafe.'
+    missing-field: "Missing required '<field>' field."
+    swr-no-ttl: 'stale-while-revalidate is true but cache-ttl-ms is 0 (SWR has no effect).'
+    proxy-double-cache: 'modules.proxy.cache-ttl-ms (<ttl>ms) masks per-alias cache-ttl-ms/SWR; set modules.proxy.cache-ttl-ms to 0.'
+    empty-pipeline: 'Pipeline has no steps configured.'
+    empty-lookup-map: "Lookup table 'map' is empty."
+    duplicate-key: "Duplicate placeholder key '<key>' (also declared by module '<other>')."
+    dead-disabled-key: "Disabled entry '<key>' does not match any key/prefix of module '<module>'."
+    invalid-overlay: 'Failed to parse overlay YAML: <detail>'
+
+parsetext:
+  result: '<primary>Result → <white><value></white></primary>'
+
+static:
+  list:
+    header: '<secondary>▋ <primary>Static Placeholders: <secondary><count></secondary></primary></secondary><br>'
+    empty: '<color:#98fb98>☺ No static placeholders configured.</color>'
+    locales: '(locales: <locales>)'
+    entry: "<hover:show_text:'<secondary>Click to suggest removal of <primary><key></primary></secondary>'><click:suggest_command:'/<root> static remove <key>'><color:#ff7171>☒</color></click></hover> <hover:show_text:'<secondary>Click to test <primary>/<root> parse <key></primary></secondary>'><click:suggest_command:'/<root> parse <key>'><primary><key></primary></click></hover> <secondary>=</secondary> <white><value></white>"
+    entry-readonly: "<hover:show_text:'<secondary>Click to test <primary>/<root> parse <key></primary></secondary>'><click:suggest_command:'/<root> parse <key>'><secondary>• <primary><key></primary></secondary></click></hover> <secondary>=</secondary> <white><value></white>"
+  set: '<primary>Saved static placeholder <secondary><placeholder></secondary> = <white><value></white>.</primary>'
+  removed: '<primary>Removed static placeholder <secondary><key></secondary>.</primary>'
+  not-found: '<red>Static placeholder "<secondary><key></secondary>" does not exist.</red>'
+
+proxy:
+  list:
+    header: '<secondary>▋ <primary>Proxy Aliases: <secondary><count></secondary></primary></secondary><br>'
+    empty: '<color:#98fb98>☺ No proxy aliases configured.</color>'
+    entry: "<hover:show_text:'<secondary>Click to suggest removal of <primary><alias></primary></secondary>'><click:suggest_command:'/<root> proxy remove <alias>'><color:#ff7171>☒</color></click></hover> <hover:show_text:'<secondary>Click to test <primary>/<root> parse <alias></primary></secondary>'><click:suggest_command:'/<root> parse <alias>'><primary><alias></primary></click></hover> <secondary>→</secondary> <white><target></white>"
+    entry-readonly: "<hover:show_text:'<secondary>Click to test <primary>/<root> parse <alias></primary></secondary>'><click:suggest_command:'/<root> parse <alias>'><secondary>• <primary><alias></primary></secondary></click></hover> <secondary>→</secondary> <white><target></white>"
+  set: '<primary>Saved proxy alias <secondary><placeholder></secondary> → <white><target></white>.</primary>'
+  removed: '<primary>Removed proxy alias <secondary><alias></secondary>.</primary>'
+  not-found: '<red>Proxy alias "<secondary><alias></secondary>" does not exist.</red>'
+
+var:
+  scope:
+    global: 'global'
+  invalid-ttl: '<red>Invalid TTL "<secondary><ttl></secondary>". Examples: 30s, 5m, 1h, 1d, none (use quotes around multi-word values).</red>'
+  ttl-suffix: '(TTL: <ttl>)'
+  list:
+    header: '<secondary>▋ <primary>Variables (<secondary><scope></secondary>): <secondary><count></secondary></primary></secondary><br>'
+    empty: '<color:#98fb98>☺ No variables stored.</color>'
+    entry: "<hover:show_text:'<secondary>Click to suggest deletion of <primary><key></primary></secondary>'><click:suggest_command:'/<root> <del_cmd>'><color:#ff7171>☒</color></click></hover> <hover:show_text:'<secondary>Click to test <primary>/<root> <parse_cmd></primary></secondary>'><click:suggest_command:'/<root> <parse_cmd>'><primary><key></primary></click></hover> <secondary>=</secondary> <white><value></white>"
+  value: '<primary>[<secondary><scope></secondary>] <secondary><key></secondary> = <white><value></white></primary>'
+  set: '<primary>[<secondary><scope></secondary>] Set <secondary><key></secondary> = <white><value></white>.</primary>'
+  deleted: '<primary>[<secondary><scope></secondary>] Deleted variable <secondary><key></secondary>.</primary>'
+  cleared: '<primary>[<secondary><scope></secondary>] Cleared <secondary><count></secondary> variable(s).</primary>'
+  unset: '<yellow>[<secondary><scope></secondary>] Variable <secondary><key></secondary> is not set.</yellow>'
+
+placeholder:
+  permanent: 'Permanent'
+  unavailable: 'N/A'
+  status:
+    online: 'Online'
+    offline: 'Offline'
+  compass:
+    s: 'S'
+    sw: 'SW'
+    w: 'W'
+    nw: 'NW'
+    n: 'N'
+    ne: 'NE'
+    e: 'E'
+    se: 'SE'
+
+status:
+  'on': '<green>ON</green>'
+  'off': '<red>OFF</red>'
+  module:
+    enabled: '<green>ENABLED</green>'
+    disabled_by_master: '<red>DISABLED (master)</red>'
+    disabled_by_config: '<yellow>DISABLED (config)</yellow>'
+    disabled_by_integration: '<gold>DISABLED (integration)</gold>'
+    failed: '<red>FAILED</red>'
+  integration:
+    active: '<green>ACTIVE</green>'
+    disabled_by_master: '<red>DISABLED (master)</red>'
+    disabled_by_config: '<yellow>DISABLED (config)</yellow>'
+    plugin_missing: '<gray>NOT INSTALLED</gray>'
+    unavailable: '<red>UNAVAILABLE</red>'
+  extension:
+    loaded: '<green>LOADED</green>'
+    disabled: '<yellow>DISABLED</yellow>'
+    missing_dependency: '<gold>MISSING PLUGIN</gold>'
+    disabled_by_integration: '<gold>INTEGRATION OFF</gold>'
+    duplicate_id: '<red>DUPLICATE ID</red>'
+    failed: '<red>FAILED</red>'
+
+time:
+  days: 'd'
+  hours: 'h'
+  mins: 'm'
+  seconds: 's'

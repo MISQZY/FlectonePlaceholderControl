@@ -1,0 +1,40 @@
+# Plugin version that generated this file (drives automatic comment-preserving
+# migrations on upgrade). Kept in sync automatically - do not edit by hand.
+version: '${pluginVersion}'
+
+# Default locale; must match a file in localizations/messages_<locale>.yml.
+locale: en
+# When true, online players automatically use their Minecraft client locale if a
+# matching localizations/messages_<locale>.yml file exists.
+# When false (default), everyone uses the `locale` configured above.
+locale-by-player: false
+
+# Reusable theme colors available in any localization message via
+# <primary>...</primary> and <secondary>...</secondary>.
+# Supports MiniMessage colors, hex, gradients, or FlectonePulse <fcolor:N> tags.
+colors:
+  primary: '<fcolor:1>'
+  secondary: '<fcolor:2>'
+
+# PlaceholderAPI expansion settings.
+placeholder:
+  # Expansion prefix: %<identifier>_<placeholder>% (e.g. %fpc_server_name%).
+  identifier: 'fpc'
+  # Maximum recursion depth when a module enables `parse-papi: true` or evaluates nested PAPI rules.
+  max-nested-depth: 3
+  # Optional slow-placeholder warning threshold in milliseconds (0 = disabled).
+  # When > 0, resolutions exceeding this threshold emit a throttled console warning.
+  slow-threshold-ms: 0
+
+# External JAR extensions (drop *.jar files into plugins/FlectonePlaceholderControl/extensions/).
+extensions:
+  enabled: true
+  directory: 'extensions'
+
+# Checks GitHub tags once on startup and notifies admins with
+# flectoneplaceholdercontrol.update-notify on join.
+update-checker:
+  enabled: true
+
+# Enables verbose diagnostic logging.
+debug: false

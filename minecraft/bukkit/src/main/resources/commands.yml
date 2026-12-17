@@ -1,0 +1,61 @@
+# Configure command aliases and enable/disable individual subcommands
+# (modeled on FlectonePulse's command.yml).
+# Note: disabling `enabled` or `subcommands.reload.enabled` prevents using
+# `/fpc reload` until the server restarts.
+
+enabled: true
+
+root:
+  # First entry is the primary command name; subsequent entries are aliases.
+  aliases:
+    - flectoneplaceholdercontrol
+    - fpc
+
+# FlectonePulse-style paginated list settings.
+# Any list subcommand inherits `list.per-page` unless it explicitly sets `per-page`.
+list:
+  per-page: 8
+
+subcommands:
+  help:
+    enabled: true
+  reload:
+    enabled: true
+  modules:
+    enabled: true
+  module:
+    enabled: true
+    per-page: 10
+  integrations:
+    enabled: true
+  integration:
+    enabled: true
+  extensions:
+    enabled: true
+  stats:
+    enabled: true
+  parse:
+    enabled: true
+  parserel:
+    enabled: true
+  parsetext:
+    enabled: true
+  trace:
+    enabled: true
+  cache:
+    enabled: true
+  doctor:
+    enabled: true
+  validate:
+    enabled: true
+  var:
+    enabled: true
+  static:
+    enabled: true
+  proxy:
+    enabled: true
+  search:
+    enabled: true
+    per-page: 10
+  watch:
+    enabled: true
