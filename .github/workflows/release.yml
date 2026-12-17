@@ -48,7 +48,9 @@ jobs:
           echo "prerelease=$PRERELEASE" >> "$GITHUB_OUTPUT"
 
       - name: Build and verify release artifacts
-        run: ./gradlew clean build --no-daemon -PpluginVersion="${{ steps.meta.outputs.version }}"
+        run: |
+          chmod +x gradlew
+          ./gradlew clean build --no-daemon -PpluginVersion="${{ steps.meta.outputs.version }}"
 
       - name: Generate SHA-256 checksums
         shell: bash
