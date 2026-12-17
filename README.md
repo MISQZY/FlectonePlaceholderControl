@@ -1,46 +1,119 @@
-# FlectonePlaceholderControl
+<div align="center">
+  <img src="icon.png" alt="FlectonePlaceholderControl" width="128">
+  <br><br>
+  <img src="https://flectone.net/assets/badges/bukkit.webp" alt="bukkit">
+  <img src="https://flectone.net/assets/badges/spigot.webp" alt="spigot">
+  <img src="https://flectone.net/assets/badges/paper.webp" alt="paper">
+  <img src="https://flectone.net/assets/badges/purpur.webp" alt="purpur">
+  <img src="https://flectone.net/assets/badges/folia.webp" alt="folia">
 
-Modular, configurable PlaceholderAPI addon for **FlectonePulse** (Spigot / Paper / Purpur / Folia).
+  <h1>FlectonePlaceholderControl – Every Placeholder Under Your Control!</h1>
+</div>
 
-## Requirements
+## What Is FlectonePlaceholderControl?
 
-- **Java 25+**
-- **FlectonePulse** (mandatory dependency)
-- **PlaceholderAPI** (mandatory dependency)
-- Optional integrations (all toggleable in `integrations.yml`): **LuckPerms**, **Vault**, **MiniPlaceholders**
+**FlectonePlaceholderControl** is a modular placeholder engine and **PlaceholderAPI** addon built specifically for **FlectonePulse** servers. It brings all custom, dynamic, conditional, relational, and integration placeholders under one unified, high-performance system. Clean defaults out of the box, deep per-module governance for large servers.
 
-## Configuration Files
+### Why FlectonePlaceholderControl?
 
-- `config.yml` — default `locale`, `locale-by-player` (default `false` so `locale` controls everyone; `true` checks FlectonePulse `/locale` then client locale), theme colors (`<primary>`, `<secondary>`), PlaceholderAPI expansion identifier (`%fpc_<key>%`), nested placeholder depth guard, optional `slow-threshold-ms` profiler warning, external extensions folder/toggle, update checker toggle, and debug logging.
-- `placeholders.yml` (plus optional modular overlay files in `placeholders/*.yml`) — global master toggle, `fallback-value`, `cache-max-entries` (Caffeine W-TinyLFU capacity), global `boolean-labels` (`true`/`false`), per-module toggles, `cache-ttl-ms`, `parse-papi`, `permission`, `viewer-permission`, `no-permission-value`, `disabled-placeholders` (exact keys and prefix/wildcard entries), and all **23 built-in modules**:
-  - Universal: `static` (with per-locale maps), `proxy` (per-alias TTL, `$1`/`$args`, pipelines, SWR, Circuit Breaker, relational), `pipeline`, `lookup`, `variables` (`variables.yml`, including `pvar_top_name_<key>_<pos>` & `pvar_top_value_<key>_<pos>` leaderboards), `conditional` (`all`/`any`/`not` trees, `days`/`hours` schedules, relational `same-world`/`max-distance`, per-locale outputs), `format` (including CLDR `format_plural_*` and configurable `number-separators`), `progress`, `math`, `time`, `colored_stats` (configurable `reset-tag` and thresholds), `player`, `player_stats` (including `%rel_fpc_distance%` & `%rel_fpc_same_world%`), `server` (TPS 1m/5m/15m, MSPT, RAM, uptime, per-world online), `animation`
-  - FlectonePulse: `flectonepulse`, `fp_moderation`, `fp_social`, `fp_playtime` (including `fp_toponline_name_<pos>`), `fp_status`
-  - Third-party: `luckperms` (including `lp_in_group_*`, `lp_has_perm_*`, `lp_groups`, `lp_group_expiry_*`), `vault`, `miniplaceholders` (bidirectional: reads MiniPlaceholders AND optionally publishes `<fpc_<key>>` / `<fpc_p:key>` / `<fpc_g:key>` / `<fpc_rel:key>` back into MiniPlaceholders)
-- `integrations.yml` — master toggle, FlectonePulse submodule switches (`colors`, `message-dispatch`, `lifecycle-sync`, `native-tags`), and optional third-party plugin switches (`luckperms`, `vault`, `miniplaceholders`). Legacy `integrations.yaml` is migrated automatically with backup.
-- `commands.yml` — customizable root command aliases, per-subcommand toggles, and per-list pagination sizes (`per-page`).
-- `variables.yml` — atomic persistent runtime store for global (`%fpc_var_<key>%`) and per-player (`%fpc_pvar_<key>%`) variables with optional TTL expiration.
-- `localizations/messages_en.yml` & `localizations/messages_ru.yml` — MiniMessage localizations with clickable interactive admin lists, FlectonePulse-style pagination, and deterministic per-key fallback.
+| Feature | FlectonePlaceholderControl | Typical PAPI expansion |
+|---|:---:|:---:|
+| Native integration with FlectonePulse (`<fcolor:N>`, dispatch, `<fpc:...>`, lifecycle sync) | ✅ | ❌ |
+| Works on Bukkit, Spigot, Paper, Purpur, and Folia | ✅ | ⚠️ (often no Folia) |
+| Lightweight zero-shadow JAR (dependencies resolved via `plugin.yml` `libraries`) | ✅ | ❌ |
+| 23 toggleable built-in modules with per-key disabling & permissions | ✅ | ❌ |
+| Bounded Caffeine W-TinyLFU caching, Stale-While-Revalidate & Circuit Breaker | ✅ | ❌ |
+| Nested placeholders (`%...%`, `{...}`, `<fpc:...>`, FlectonePulse tags) with recursion guard | ✅ | ⚠️ (limited) |
+| Modular overlay configs (`placeholders/*.yml`) with comment-preserving migrations | ✅ | ❌ |
+| Bidirectional MiniPlaceholders bridge (read AND publish native tags) | ✅ | ❌ |
+| Interactive clickable admin UI, search, per-key slow profiler, trace & ActionBar watch | ✅ | ❌ |
+| Drop-in JAR extension system (`extensions/*.jar`) with hot-reload | ✅ | ⚠️ (varies) |
+| Open source & completely free | ✅ | ⚠️ (often freemium) |
 
-## Commands
+### Requirements
 
-- `/fpc` / `/fpc help` — permission-filtered, clickable command reference.
-- `/fpc reload` — hot-reload configs, localizations, modules, integrations, extensions, and commands.
-- `/fpc modules` — inspect all placeholder modules and their live statuses.
-- `/fpc module enable|disable|info <id>` — toggle or inspect a module (persisting cleanly to `placeholders.yml` without losing comments).
-- `/fpc module key enable|disable <id> <key>` — disable or re-enable a single placeholder key/prefix on a module.
-- `/fpc module set <id> <ttl|parse-papi|permission|viewer-permission|no-permission-value> <value>` — update module properties in-game.
-- `/fpc static list|set <key> <value>|remove <key>` — manage static placeholders in-game.
-- `/fpc proxy list|set <alias> <target> [fallback]|remove <alias>` — manage proxy aliases in-game.
-- `/fpc var global|player <target> list|get|set|inc|toggle|del|clear ...` — manage persistent runtime variables with optional TTL (`10m`, `1h`, `7d`).
-- `/fpc integrations` & `/fpc integration enable|disable <target>` — inspect or toggle integrations in `integrations.yml`.
-- `/fpc extensions [reload|info <id>]` — list, inspect, and hot-reload external placeholder extension JARs in `plugins/FlectonePlaceholderControl/extensions/`.
-- `/fpc stats [page|slow|reset]` — view per-module profiler stats, inspect slowest individual placeholder keys, or reset counters.
-- `/fpc search <query> [page]` — search placeholders across all modules by keyword with clickable `/fpc parse` suggestions.
-- `/fpc parse <key> [player]` / `/fpc parserel <key> <target> [viewer]` / `/fpc parsetext [@player] <text>` — test-resolve standard placeholders, relational placeholders, or full text lines with `%...%`, `{...}`, `<fpc:...>`, and FlectonePulse tags (e.g. `<display_name>`).
-- `/fpc watch <expr|stop>` / `/fpc watch every <ms> <expr>` — live ActionBar preview of any placeholder key or formatted text line.
-- `/fpc trace <key> [player] [nocache]` — trace matched module, match type (exact/prefix), cache HIT/MISS/BYPASS, context, permission check, and latency.
-- `/fpc cache info` / `/fpc cache clear [module <id> | player <name>]` — inspect cache occupancy or surgically invalidate cached entries.
-- `/fpc validate [page]` — lint `config.yml` and `placeholders.yml` (localized EN/RU) for invalid regexes, operators, date/number patterns, pipeline steps, inverted thresholds, duplicate keys, and dead disabled entries.
-- `/fpc doctor` — single-command diagnostic health check for PlaceholderAPI, FlectonePulse, Vault, LuckPerms, MiniPlaceholders, modules, extensions, and cache.
+- **Java 21** or higher
+- **[FlectonePulse](https://github.com/Flectone/FlectonePulse)** (mandatory dependency)
+- **[PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI)** (mandatory dependency)
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for architectural details and [docs/EXTENSIONS.md](docs/EXTENSIONS.md) for creating drop-in extension JARs.
+| Platform | Supported Versions |
+|---|---|
+| **Bukkit / Spigot / Paper / Purpur / Folia** | 1.20.5 – Latest |
+
+### Configuration Files
+
+| File | Purpose |
+|---|---|
+| `config.yml` | Default locale, `locale-by-player`, theme colors, PAPI identifier, nested depth, slow threshold, extensions & debug |
+| `placeholders.yml` | Global toggle, cache capacity, `boolean-labels`, and all 23 placeholder modules |
+| `placeholders/*.yml` | Optional modular overlay files deep-merged alphabetically on top of `placeholders.yml` |
+| `integrations.yml` | FlectonePulse feature switches and optional third-party plugin switches |
+| `commands.yml` | Custom root command aliases, per-subcommand toggles, and pagination sizes |
+| `variables.yml` | Atomic persistent storage for global and per-player runtime variables with TTL |
+| `localizations/*.yml` | MiniMessage localizations (`messages_en.yml`, `messages_ru.yml`, or custom locales) |
+
+## 🧩 23 Modular Placeholder Packs
+
+Every module can be toggled, cached (`cache-ttl-ms`), permission-gated (`permission`, `viewer-permission`), or partially trimmed (`disabled-placeholders`) independently.
+
+| Category | Modules | What They Provide |
+|---|---|---|
+| ⚙️ **Core & Logic** | `static`, `proxy`, `pipeline`, `lookup`, `conditional`, `variables` | Per-locale static keys, governed PAPI aliases (`$1`/`$args`, SWR, Circuit Breaker), multi-step pipelines, switch tables, boolean/schedule/relational rules, persistent variables & numeric leaderboards (`pvar_top_*`) |
+| ✨ **Formatting & Visuals** | `format`, `progress`, `math`, `time`, `colored_stats`, `animation` | Compact numbers, CLDR plurals, text transforms, progress bars, safe math evaluator, timezones & countdowns, threshold-colored TPS/ping/health/food, frame animations & random lists |
+| 🌍 **Server & Player** | `player`, `player_stats`, `server` | Localized player state, health/food/XP/coords/biome/compass/hand, relational distance & same-world, TPS (1m/5m/15m), MSPT, RAM, uptime & per-world online |
+| 💙 **FlectonePulse** | `flectonepulse`, `fp_moderation`, `fp_social`, `fp_playtime`, `fp_status` | Ready state, `fcolor` palette, vanish, relational ignore/visibility, mutes/bans/warns, mail/nickname/chat/AFK/stream badges, playtime & top online, visible online & maintenance |
+| 🔗 **Third-Party** | `luckperms`, `vault`, `miniplaceholders` | Groups, prefixes/suffixes, weights, meta & expiry; economy balances & chat/groups; bidirectional MiniPlaceholders bridge |
+
+## 🏷️ Native Tags & Nested Placeholders
+
+Use standard PlaceholderAPI syntax (`%fpc_<key>%` / `%rel_fpc_<key>%`) anywhere, or native tags (`<fpc:key>` / `<rel_fpc:key>`) directly inside FlectonePulse messages. Dynamic modules resolve nested `%...%`, `{...}`, `<fpc:...>`, and FlectonePulse message tags (such as `<display_name>`) with built-in recursion depth and expansion budget protection.
+
+```yaml
+modules:
+  pipeline:
+    entries:
+      clean_nick:
+        source: '<display_name>'
+        steps: ['strip', 'trim:12', 'upper']
+```
+
+## 🛠️ Interactive Admin Tools
+
+All lists use FlectonePulse-style pagination with clickable actions (copy placeholder to clipboard, 1-click test, inline toggle, and tab-completion).
+
+| Command | Purpose |
+|---|---|
+| `/fpc reload` | Async hot-reload of configs, overlays, localizations, modules, variables & extensions with automatic config validation |
+| `/fpc modules` / `/fpc module <info\|enable\|disable\|key\|set>` | Inspect, toggle, or tune modules and individual keys in-game |
+| `/fpc search <query>` | Ranked keyword search across all modules with copy-to-clipboard and 1-click test |
+| `/fpc parse` / `parserel` / `parsetext [@player]` / `trace [nocache]` | Resolve standard, relational, or full text lines and trace module match, cache state & latency |
+| `/fpc watch <expr\|stop>` / `watch every <ms> <expr>` | Live ActionBar preview for animations, bars, timers, and stats |
+| `/fpc static` / `/fpc proxy` / `/fpc var` | In-game management for static keys, proxy aliases, and persistent runtime variables (`set`, `inc`, `toggle`, `del`, `clear`) |
+| `/fpc stats [slow\|reset]` / `/fpc cache <info\|clear>` | Per-module & slowest-key latency profiler and surgical cache invalidation |
+| `/fpc integrations` / `/fpc extensions` / `/fpc validate` / `/fpc doctor` | Toggle integrations, hot-reload extension JARs, lint configs, and run a full health check |
+
+## 📦 Drop-in Extensions
+
+Place third-party extension JARs in `plugins/FlectonePlaceholderControl/extensions/` to register custom placeholder modules with isolated classloading, clean hot-reload (`/fpc extensions reload`), and full integration with caching, permissions, profiling, and `/fpc search`.
+
+## 🤝 Integrations
+
+| Plugin | What It Adds |
+|---|---|
+| 💙 **[FlectonePulse](https://github.com/Flectone/FlectonePulse)** | Palette `<fcolor:N>`, message dispatch, lifecycle sync, native `<fpc:...>` tags & 5 dedicated placeholder modules |
+| 🧩 **[PlaceholderAPI](https://github.com/PlaceholderAPI/PlaceholderAPI)** | Standard & relational expansion registration (`%fpc_*%`, `%rel_fpc_*%`) and nested placeholder parsing |
+| 🛡️ **[LuckPerms](https://luckperms.net/)** | Prefix, suffix, primary group, weight, meta, group membership, permissions & expiry with offline caching |
+| 💰 **[Vault](https://github.com/MilkBowl/Vault)** | Economy balance formatting, chat prefix/suffix, and permission groups |
+| 🏷️ **[MiniPlaceholders](https://github.com/MiniPlaceholders/MiniPlaceholders)** | Read MiniPlaceholders tags (`%fpc_mp_*%`) and optionally publish `<fpc_*>` tags back to all MiniMessage plugins |
+
+## 🙏 Acknowledgments
+
+FlectonePlaceholderControl is built on these projects:
+
+- 🏗️ **[Google Guice](https://github.com/google/guice)** – dependency injection
+- ⚡ **[Caffeine](https://github.com/ben-manes/caffeine)** – high-throughput W-TinyLFU caching
+- 🎨 **[Adventure](https://github.com/KyoriPowered/adventure)** – MiniMessage & component formatting
+- ⌨️ **[Cloud](https://github.com/Incendo/cloud)** – programmatic command framework & tab completion
+- ⏱️ **[Universal Scheduler](https://github.com/Anon8281/UniversalScheduler)** – Spigot / Paper / Folia task scheduling
+- 📄 **[SnakeYAML](https://bitbucket.org/snakeyaml/snakeyaml)** – comment-preserving YAML configuration
+- 💙 **[FlectonePulse](https://github.com/Flectone/FlectonePulse)** – core ecosystem & design inspiration

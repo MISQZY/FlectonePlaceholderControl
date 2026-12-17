@@ -15,8 +15,10 @@ allprojects {
 subprojects {
     apply(plugin = "java")
 
+    val targetJava = providers.gradleProperty("javaVersion").get().toInt()
     java {
-        toolchain.languageVersion.set(JavaLanguageVersion.of(providers.gradleProperty("javaVersion").get().toInt()))
+        sourceCompatibility = JavaVersion.toVersion(targetJava)
+        targetCompatibility = JavaVersion.toVersion(targetJava)
     }
 
     dependencies {
@@ -26,7 +28,7 @@ subprojects {
 
     tasks.withType<JavaCompile> {
         options.encoding = "UTF-8"
-        options.release.set(providers.gradleProperty("javaVersion").get().toInt())
+        options.release.set(targetJava)
     }
 
     tasks.withType<ProcessResources> {

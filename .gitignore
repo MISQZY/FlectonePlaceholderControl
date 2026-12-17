@@ -2,6 +2,7 @@
 build/
 out/
 run/
+docs/
 .idea/
 *.iml
 *.ipr
