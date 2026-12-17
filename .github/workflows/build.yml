@@ -1,4 +1,4 @@
-name: Build & Test
+name: CI Checks
 
 on:
   push:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
 
     steps:
@@ -29,8 +29,8 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build and run tests
-        run: ./gradlew build --no-daemon
+      - name: Compile and run tests
+        run: ./gradlew check --no-daemon
 
       - name: Upload test reports on failure
         if: failure()
@@ -39,17 +39,3 @@ jobs:
           name: test-reports
           path: "**/build/reports/tests/**"
           retention-days: 7
-
-      - name: Upload plugin JAR artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: FlectonePlaceholderControl-Bukkit
-          path: minecraft/bukkit/build/libs/FlectonePlaceholderControl-Bukkit-*.jar
-          retention-days: 14
-
-      - name: Upload API JAR artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: FlectonePlaceholderControl-API
-          path: api/build/libs/api-*.jar
-          retention-days: 14
